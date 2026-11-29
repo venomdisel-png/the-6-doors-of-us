@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The 6 Doors of Us</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #351626, #09090f 65%);
+  color: #fff;
+  font-family: Georgia, serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+}
+
+.card {
+  width: 100%;
+  max-width: 480px;
+  padding: 35px 25px;
+  border: 1px solid #bd7186;
+  border-radius: 22px;
+  background: rgba(255,255,255,0.04);
+  box-shadow: 0 0 35px rgba(220,80,130,0.12);
+}
+
+.heart {
+  font-size: 55px;
+  animation: beat 1.6s infinite;
+}
+
+h1 {
+  color: #f2b6cd;
+  font-size: 32px;
+}
+
+p {
+  color: #e5d8df;
+  line-height: 1.8;
+}
+
+button {
+  background: #b84f76;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 14px 25px;
+  margin-top: 20px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #d16a91;
+}
+
+.hidden {
+  display: none;
+}
+
+@keyframes beat {
+  50% { transform: scale(1.15); }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="heart">♥</div>
+
+<h1>The 6 Doors of Us</h1>
+
+<p id="message">
+I created a little world just for you.<br>
+Six little doors, some memories,<br>
+and one surprise waiting at the end.
+</p>
+
+<button id="start" onclick="begin()">
+Begin Your Journey
+</button>
+
+</div>
+
+<script>
+
+function begin() {
+  document.getElementById("message").innerHTML =
+  "Some stories are not written in books.<br><br>" +
+  "They are written in little moments,<br>" +
+  "unexpected smiles and beautiful memories.<br><br>" +
+  "This is where our little adventure begins.";
+
+  document.getElementById("start").innerText =
+  "Our Story Begins ♥";
+}
+
+</script>
+
+</body>
+</html>
