@@ -7,69 +7,133 @@
 <title>The 6 Doors of Us</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;600&family=Cormorant+Garamond:wght@400;500;600&display=swap');
+
+* { box-sizing:border-box; }
 
 body {
-  margin: 0;
-  min-height: 100vh;
-  background: radial-gradient(circle at top, #351626, #09090f 65%);
-  color: #fff;
-  font-family: Georgia, serif;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 24px;
+  margin:0;
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse at 50% 40%, #27152c 0%, #101019 45%, #050507 100%);
+  color:#f5f0f5;
+  font-family:'DM Sans', sans-serif;
+  overflow:hidden;
 }
 
-.card {
-  width: 100%;
-  max-width: 480px;
-  padding: 35px 25px;
-  border: 1px solid #bd7186;
-  border-radius: 22px;
-  background: rgba(255,255,255,0.04);
-  box-shadow: 0 0 35px rgba(220,80,130,0.12);
+body:before {
+  content:"";
+  position:fixed;
+  inset:0;
+  background:
+    linear-gradient(120deg,transparent,rgba(255,255,255,.025),transparent),
+    radial-gradient(circle at 20% 20%,rgba(255,255,255,.04),transparent 30%);
+  pointer-events:none;
 }
 
-.heart {
-  font-size: 55px;
-  animation: beat 1.6s infinite;
+.stars {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background-image:
+    radial-gradient(1px 1px at 20% 30%,white,transparent),
+    radial-gradient(1px 1px at 70% 20%,white,transparent),
+    radial-gradient(2px 2px at 80% 75%,#d6a8ff,transparent),
+    radial-gradient(1px 1px at 35% 80%,white,transparent),
+    radial-gradient(1px 1px at 55% 55%,white,transparent),
+    radial-gradient(2px 2px at 90% 40%,#e6a6c7,transparent);
+  animation:twinkle 5s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  from {opacity:.35;}
+  to {opacity:1;}
+}
+
+.container {
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:25px;
+}
+
+.content {
+  width:100%;
+  max-width:650px;
+  animation:appear 2s ease;
+}
+
+@keyframes appear {
+  from {opacity:0;transform:translateY(20px);}
+  to {opacity:1;transform:translateY(0);}
+}
+
+.small {
+  text-transform:uppercase;
+  letter-spacing:5px;
+  color:#bca6c7;
+  font-size:10px;
 }
 
 h1 {
-  color: #f2b6cd;
-  font-size: 32px;
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(48px,10vw,85px);
+  line-height:1.05;
+  font-weight:400;
+  margin:25px 0;
+  background:linear-gradient(120deg,#fff,#d7b9e8,#e6b8ce);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
 }
 
 p {
-  color: #e5d8df;
-  line-height: 1.8;
+  font-size:14px;
+  color:#b9b3c1;
+  line-height:2;
+  font-weight:300;
+}
+
+.line {
+  width:60px;
+  height:1px;
+  background:#bd91d0;
+  margin:30px auto;
 }
 
 button {
-  background: #b84f76;
-  color: white;
-  border: none;
-  border-radius: 30px;
-  padding: 14px 25px;
-  margin-top: 20px;
-  font-size: 16px;
-  cursor: pointer;
+  margin-top:35px;
+  background:transparent;
+  color:#f2e5f5;
+  border:1px solid rgba(215,185,232,.4);
+  padding:17px 35px;
+  border-radius:50px;
+  letter-spacing:3px;
+  font-size:11px;
+  transition:.4s;
+  cursor:pointer;
 }
 
 button:hover {
-  background: #d16a91;
+  background:rgba(215,185,232,.1);
+  box-shadow:0 0 30px rgba(186,132,220,.2);
+  transform:translateY(-3px);
 }
 
-.hidden {
-  display: none;
+#second {
+  display:none;
 }
 
-@keyframes beat {
-  50% { transform: scale(1.15); }
+.heart {
+  font-size:24px;
+  color:#d9a9d9;
+  animation:pulse 2s infinite;
+}
+
+@keyframes pulse {
+  50% {transform:scale(1.2);opacity:.7;}
 }
 
 </style>
@@ -77,38 +141,50 @@ button:hover {
 
 <body>
 
-<div class="card">
+<div class="stars"></div>
 
-<div class="heart">♥</div>
+<div class="container">
+<div class="content">
 
-<h1>The 6 Doors of Us</h1>
+<div class="heart">✦</div>
 
-<p id="message">
-I created a little world just for you.<br>
-Six little doors, some memories,<br>
-and one surprise waiting at the end.
+<div class="small">A world made just for you</div>
+
+<h1>The 6 Doors<br>of Us</h1>
+
+<div class="line"></div>
+
+<p id="text">
+Six doors.<br>
+A thousand memories.<br>
+And a little secret waiting to be discovered.
 </p>
 
-<button id="start" onclick="begin()">
-Begin Your Journey
+<button id="btn" onclick="begin()">
+ENTER OUR WORLD &nbsp; ✦
 </button>
 
+<div id="second">
+<div class="line"></div>
+<p>
+Somewhere between all the ordinary days,<br>
+you became my favourite story.<br><br>
+And this little world...<br>
+is just the beginning.
+</p>
+</div>
+
+</div>
 </div>
 
 <script>
-
 function begin() {
-  document.getElementById("message").innerHTML =
-  "Some stories are not written in books.<br><br>" +
-  "They are written in little moments,<br>" +
-  "unexpected smiles and beautiful memories.<br><br>" +
-  "This is where our little adventure begins.";
-
-  document.getElementById("start").innerText =
-  "Our Story Begins ♥";
+  document.getElementById("text").style.display="none";
+  document.getElementById("btn").style.display="none";
+  document.getElementById("second").style.display="block";
 }
-
 </script>
 
 </body>
 </html>
+
