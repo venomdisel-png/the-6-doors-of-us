@@ -451,4 +451,44 @@ function reveal(){
 </script>
 
 </body>
+<!-- Romantic Background Music -->
+<style>
+  #musicBtn {
+    position: fixed;
+    bottom: 22px;
+    right: 20px;
+    z-index: 9999;
+    background: rgba(30, 20, 40, 0.85);
+    color: white;
+    border: 1px solid #ffb6c1;
+    border-radius: 50px;
+    padding: 14px 20px;
+    font-size: 16px;
+    box-shadow: 0 0 15px rgba(255,182,193,0.5);
+    cursor: pointer;
+  }
+</style>
+
+<audio id="bgMusic" loop>
+  <source src="smusic.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicBtn" onclick="toggleMusic()">
+  🎵 Play Music
+</button>
+
+<script>
+  function toggleMusic() {
+    const music = document.getElementById("bgMusic");
+    const btn = document.getElementById("musicBtn");
+
+    if (music.paused) {
+      music.play();
+      btn.innerHTML = "⏸ Pause Music";
+    } else {
+      music.pause();
+      btn.innerHTML = "🎵 Play Music";
+    }
+  }
+</script>
 </html>
