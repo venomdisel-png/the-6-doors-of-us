@@ -5,186 +5,104 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The 6 Doors of Us</title>
-
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;600&family=Cormorant+Garamond:wght@400;500;600&display=swap');
-
-* { box-sizing:border-box; }
-
-body {
-  margin:0;
-  min-height:100vh;
-  background:
-    radial-gradient(ellipse at 50% 40%, #27152c 0%, #101019 45%, #050507 100%);
-  color:#f5f0f5;
-  font-family:'DM Sans', sans-serif;
-  overflow:hidden;
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400&family=Cormorant+Garamond:wght@400;500&display=swap');
+*{box-sizing:border-box}
+body{
+margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 40%,#27152c,#101019 45%,#050507);
+color:#f5f0f5;font-family:'DM Sans',sans-serif;overflow:hidden
 }
-
-body:before {
-  content:"";
-  position:fixed;
-  inset:0;
-  background:
-    linear-gradient(120deg,transparent,rgba(255,255,255,.025),transparent),
-    radial-gradient(circle at 20% 20%,rgba(255,255,255,.04),transparent 30%);
-  pointer-events:none;
+.stars{
+position:fixed;inset:0;pointer-events:none;
+background-image:radial-gradient(1px 1px at 20% 30%,white,transparent),radial-gradient(1px 1px at 70% 20%,white,transparent),radial-gradient(2px 2px at 80% 75%,#d6a8ff,transparent),radial-gradient(1px 1px at 35% 80%,white,transparent),radial-gradient(1px 1px at 55% 55%,white,transparent);
+animation:twinkle 5s infinite alternate
 }
-
-.stars {
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  background-image:
-    radial-gradient(1px 1px at 20% 30%,white,transparent),
-    radial-gradient(1px 1px at 70% 20%,white,transparent),
-    radial-gradient(2px 2px at 80% 75%,#d6a8ff,transparent),
-    radial-gradient(1px 1px at 35% 80%,white,transparent),
-    radial-gradient(1px 1px at 55% 55%,white,transparent),
-    radial-gradient(2px 2px at 90% 40%,#e6a6c7,transparent);
-  animation:twinkle 5s ease-in-out infinite alternate;
+@keyframes twinkle{from{opacity:.3}to{opacity:1}}
+.container{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:25px;text-align:center}
+.content{max-width:600px;width:100%;animation:appear 1.5s}
+@keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.small{letter-spacing:5px;text-transform:uppercase;color:#bca6c7;font-size:10px}
+h1{font-family:'Cormorant Garamond',serif;font-size:clamp(48px,10vw,80px);font-weight:400;line-height:1.05;background:linear-gradient(120deg,#fff,#d7b9e8,#e6b8ce);-webkit-background-clip:text;background-clip:text;color:transparent;margin:25px 0}
+p{font-size:14px;color:#b9b3c1;line-height:2}
+.line{width:60px;height:1px;background:#bd91d0;margin:25px auto}
+button{
+margin-top:25px;background:transparent;color:#f2e5f5;border:1px solid #8c6c96;padding:15px 30px;border-radius:50px;letter-spacing:2px;font-size:11px;cursor:pointer;transition:.3s
 }
-
-@keyframes twinkle {
-  from {opacity:.35;}
-  to {opacity:1;}
+button:hover{background:#302238;box-shadow:0 0 25px #563c65}
+input{
+margin-top:15px;background:rgba(255,255,255,.04);border:1px solid #72577e;border-radius:30px;padding:15px;color:white;text-align:center;width:100%;outline:none
 }
-
-.container {
-  min-height:100vh;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  text-align:center;
-  padding:25px;
-}
-
-.content {
-  width:100%;
-  max-width:650px;
-  animation:appear 2s ease;
-}
-
-@keyframes appear {
-  from {opacity:0;transform:translateY(20px);}
-  to {opacity:1;transform:translateY(0);}
-}
-
-.small {
-  text-transform:uppercase;
-  letter-spacing:5px;
-  color:#bca6c7;
-  font-size:10px;
-}
-
-h1 {
-  font-family:'Cormorant Garamond',serif;
-  font-size:clamp(48px,10vw,85px);
-  line-height:1.05;
-  font-weight:400;
-  margin:25px 0;
-  background:linear-gradient(120deg,#fff,#d7b9e8,#e6b8ce);
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-}
-
-p {
-  font-size:14px;
-  color:#b9b3c1;
-  line-height:2;
-  font-weight:300;
-}
-
-.line {
-  width:60px;
-  height:1px;
-  background:#bd91d0;
-  margin:30px auto;
-}
-
-button {
-  margin-top:35px;
-  background:transparent;
-  color:#f2e5f5;
-  border:1px solid rgba(215,185,232,.4);
-  padding:17px 35px;
-  border-radius:50px;
-  letter-spacing:3px;
-  font-size:11px;
-  transition:.4s;
-  cursor:pointer;
-}
-
-button:hover {
-  background:rgba(215,185,232,.1);
-  box-shadow:0 0 30px rgba(186,132,220,.2);
-  transform:translateY(-3px);
-}
-
-#second {
-  display:none;
-}
-
-.heart {
-  font-size:24px;
-  color:#d9a9d9;
-  animation:pulse 2s infinite;
-}
-
-@keyframes pulse {
-  50% {transform:scale(1.2);opacity:.7;}
-}
-
+input:focus{border-color:#d5a9e5}
+.hidden{display:none}
 </style>
 </head>
-
 <body>
-
 <div class="stars"></div>
-
 <div class="container">
 <div class="content">
 
-<div class="heart">✦</div>
-
+<div id="opening">
 <div class="small">A world made just for you</div>
-
 <h1>The 6 Doors<br>of Us</h1>
-
 <div class="line"></div>
+<p>Six doors. A thousand memories.<br>And a little secret waiting to be discovered.</p>
+<button onclick="door1()">ENTER OUR WORLD ✦</button>
+</div>
 
-<p id="text">
-Six doors.<br>
-A thousand memories.<br>
-And a little secret waiting to be discovered.
-</p>
-
-<button id="btn" onclick="begin()">
-ENTER OUR WORLD &nbsp; ✦
-</button>
-
-<div id="second">
+<div id="door" class="hidden">
+<div class="small">Door 01 · The First Secret</div>
+<h1>A Little Mystery</h1>
 <div class="line"></div>
 <p>
-Somewhere between all the ordinary days,<br>
-you became my favourite story.<br><br>
-And this little world...<br>
-is just the beginning.
+I am not a place, yet you find me in moments.<br>
+I cannot be held, yet I stay with you.<br>
+Sometimes a single song brings me back.<br><br>
+<em>What am I?</em>
 </p>
+<input id="answer" placeholder="Enter your answer..." autocomplete="off">
+<button onclick="check()">UNLOCK ✦</button>
+<p id="msg"></p>
+</div>
+
+<div id="success" class="hidden">
+<div class="small">Door 01 · Unlocked</div>
+<h1>You Found It.</h1>
+<div class="line"></div>
+<p>
+Some memories never really leave us.<br>
+They quietly become a part of who we are.<br><br>
+And this is just the first door.
+</p>
+<button onclick="next()">CONTINUE ✦</button>
+</div>
+
+<div id="nextdoor" class="hidden">
+<div class="small">The journey continues</div>
+<h1>Door Two</h1>
+<div class="line"></div>
+<p>Another secret is waiting.<br>We will build it next.</p>
 </div>
 
 </div>
 </div>
-
 <script>
-function begin() {
-  document.getElementById("text").style.display="none";
-  document.getElementById("btn").style.display="none";
-  document.getElementById("second").style.display="block";
+function door1(){
+document.getElementById('opening').classList.add('hidden');
+document.getElementById('door').classList.remove('hidden');
+}
+function check(){
+let a=document.getElementById('answer').value.trim().toLowerCase();
+if(['memory','memories','a memory'].includes(a)){
+document.getElementById('door').classList.add('hidden');
+document.getElementById('success').classList.remove('hidden');
+}else{
+document.getElementById('msg').innerText="Not quite... try again ✦";
+}
+}
+function next(){
+document.getElementById('success').classList.add('hidden');
+document.getElementById('nextdoor').classList.remove('hidden');
 }
 </script>
-
 </body>
 </html>
-
