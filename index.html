@@ -3,111 +3,109 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The 6 Doors of Us</title>
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap');
 
 *{box-sizing:border-box;margin:0;padding:0}
 body{
-  background:#090910;color:#fff;
-  font-family:'DM Sans',sans-serif;
-  min-height:100vh;overflow-x:hidden;
+ background:#090910;color:white;
+ font-family:'DM Sans',sans-serif;
+ min-height:100vh;overflow-x:hidden
 }
 .screen{
-  min-height:100vh;display:none;align-items:center;
-  justify-content:center;padding:28px 18px;
-  position:relative;overflow:hidden;
+ min-height:100vh;display:none;align-items:center;
+ justify-content:center;padding:25px 16px;
+ position:relative;overflow:hidden
 }
 .screen.active{display:flex}
 .screen:before{
-  content:"";position:absolute;width:350px;height:350px;
-  border-radius:50%;filter:blur(100px);opacity:.18;
-  top:-100px;left:-100px;pointer-events:none;
+ content:"";position:absolute;width:350px;height:350px;
+ border-radius:50%;filter:blur(100px);opacity:.18;
+ top:-100px;left:-100px;pointer-events:none
 }
 .panel{
-  width:min(100%,680px);position:relative;z-index:1;
-  background:rgba(255,255,255,.045);
-  border:1px solid rgba(255,255,255,.12);
-  border-radius:24px;padding:38px 24px;
-  backdrop-filter:blur(14px);
-  box-shadow:0 25px 90px rgba(0,0,0,.25);
+ width:min(100%,680px);position:relative;z-index:1;
+ background:rgba(255,255,255,.045);
+ border:1px solid rgba(255,255,255,.12);
+ border-radius:24px;padding:35px 24px;
+ backdrop-filter:blur(14px);
+ box-shadow:0 25px 90px rgba(0,0,0,.25)
 }
 h1,h2{
-  font-family:'Playfair Display',serif;font-weight:400;
-  line-height:1.25;
+ font-family:'Playfair Display',serif;
+ font-weight:400;line-height:1.25
 }
 h1{font-size:clamp(36px,8vw,60px)}
-h2{font-size:clamp(29px,6vw,44px)}
+h2{font-size:clamp(28px,6vw,42px)}
 p{line-height:1.8;color:#d1d1df}
 .eyebrow{
-  letter-spacing:4px;text-transform:uppercase;font-size:11px;
-  color:#b6a5e8;margin-bottom:20px;
+ letter-spacing:4px;text-transform:uppercase;
+ font-size:11px;color:#b6a5e8;margin-bottom:20px
 }
 .sub{margin:20px 0 26px}
 button{
-  border:0;border-radius:30px;padding:14px 24px;
-  font-family:inherit;font-size:14px;font-weight:600;
-  color:#111;background:#fff;cursor:pointer;
-  transition:.25s; margin-top:12px;
+ border:0;border-radius:30px;padding:14px 24px;
+ font-family:inherit;font-size:14px;font-weight:600;
+ color:#111;background:white;cursor:pointer;
+ transition:.25s;margin-top:12px
 }
 button:hover{transform:translateY(-2px);opacity:.92}
-button.secondary{
-  color:white;background:rgba(255,255,255,.08);
-  border:1px solid rgba(255,255,255,.2);
-}
 input{
-  display:block;width:100%;padding:15px 17px;
-  margin-top:14px;border-radius:12px;
-  border:1px solid rgba(255,255,255,.18);
-  background:rgba(0,0,0,.3);color:white;
-  font-size:16px;outline:none;
+ display:block;width:100%;padding:15px 17px;
+ margin-top:14px;border-radius:12px;
+ border:1px solid rgba(255,255,255,.18);
+ background:rgba(0,0,0,.3);color:white;
+ font-size:16px;outline:none
 }
 input:focus{border-color:#c3a7ff}
 .note{font-size:13px;color:#aaa9bd;margin-top:16px}
 .msg{margin-top:18px;min-height:24px;color:#f7b6d2}
-.door{width:100%;display:none}
-.door.active{display:block}
-.progress{font-size:12px;color:#aaa;margin-bottom:25px}
-.divider{height:1px;background:rgba(255,255,255,.12);margin:25px 0}
-.letter{
-  white-space:pre-line;line-height:2;color:#f1ddec;
-  font-family:'Playfair Display',serif;font-size:19px;
-}
 .gallery{
-  display:grid;grid-template-columns:repeat(3,1fr);
-  gap:12px;margin:22px 0;
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:12px;margin:22px 0
 }
 .photo{
-  min-height:145px;border-radius:15px;
-  border:1px solid rgba(255,255,255,.15);
-  background:linear-gradient(135deg,#223343,#455269,#8d6178);
-  display:flex;align-items:center;justify-content:center;
-  text-align:center;padding:10px;overflow:hidden;
-  color:white;font-size:13px;
+ height:240px;border-radius:15px;
+ border:1px solid rgba(255,255,255,.15);
+ background:linear-gradient(135deg,#223343,#455269,#8d6178);
+ overflow:hidden
 }
-.photo img{width:100%;height:100%;object-fit:cover}
-.challenge{margin-top:24px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12)}
+.photo img{
+ width:100%;height:100%;object-fit:cover;
+ display:block;transition:transform .5s
+}
+.photo img:hover{transform:scale(1.05)}
+.challenge{
+ margin-top:24px;padding-top:20px;
+ border-top:1px solid rgba(255,255,255,.12)
+}
 .challenge p{margin-bottom:5px}
-.vault{
-  letter-spacing:12px;font-size:30px;
-  font-family:'Playfair Display',serif;color:#f7d58b;
+.divider{
+ height:1px;background:rgba(255,255,255,.12);
+ margin:25px 0
 }
-.finalText{
-  font-family:'Playfair Display',serif;
-  font-size:clamp(19px,4vw,25px);
-  line-height:2;color:#ffe4ec;white-space:pre-line;
+.letter{
+ white-space:pre-line;line-height:2;color:#f1ddec;
+ font-family:'Playfair Display',serif;font-size:19px
+}
+.vault{
+ letter-spacing:12px;font-size:30px;
+ font-family:'Playfair Display',serif;color:#f7d58b;
+ margin:20px 0
 }
 .stars{
-  position:absolute;inset:0;pointer-events:none;
-  background-image:
-   radial-gradient(1px 1px at 15% 20%,white 50%,transparent),
-   radial-gradient(2px 2px at 70% 30%,white 50%,transparent),
-   radial-gradient(1px 1px at 40% 75%,white 50%,transparent),
-   radial-gradient(2px 2px at 88% 80%,white 50%,transparent),
-   radial-gradient(1px 1px at 55% 50%,white 50%,transparent),
-   radial-gradient(1px 1px at 25% 90%,white 50%,transparent);
-  opacity:.6;
+ position:absolute;inset:0;pointer-events:none;
+ background-image:
+ radial-gradient(1px 1px at 15% 20%,white 50%,transparent),
+ radial-gradient(2px 2px at 70% 30%,white 50%,transparent),
+ radial-gradient(1px 1px at 40% 75%,white 50%,transparent),
+ radial-gradient(2px 2px at 88% 80%,white 50%,transparent),
+ radial-gradient(1px 1px at 55% 50%,white 50%,transparent),
+ radial-gradient(1px 1px at 25% 90%,white 50%,transparent);
+ opacity:.6
 }
 #s0{background:radial-gradient(ellipse at bottom,#302050,#0b0b18 70%)}
 #s0:before{background:#8457d9}
@@ -123,14 +121,53 @@ input:focus{border-color:#c3a7ff}
 #s5:before{background:#d84883}
 #s6{background:radial-gradient(ellipse at bottom,#45203b,#0c0915 75%)}
 #s6:before{background:#ad48a2}
+
+#s6 .panel{text-align:center}
+#s6 .final-heart{
+ font-size:55px;display:block;margin:25px auto;
+ animation:heartbeat 1.8s infinite;
+ filter:drop-shadow(0 0 18px #ff4d9d)
+}
+#s6 .final-heading{animation:fadeup 1.5s ease both}
+#s6 .final-sub{animation:fadeup 2s ease both}
+#s6 #final{display:none;margin-top:30px}
+#s6 #final.show{display:block;animation:fadeup 2s ease both}
+#s6 .finalText{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(19px,4.5vw,26px);
+ line-height:2;color:#ffe5f1;
+ white-space:pre-line;text-align:center
+}
+#s6 .ending{
+ margin-top:30px;color:#f4b4d9;
+ font-family:'Playfair Display',serif;font-size:23px
+}
+#s6 .small-glow{
+ letter-spacing:4px;font-size:11px;color:#d6a5ca;
+ margin-top:20px
+}
+@keyframes heartbeat{
+ 0%,100%{transform:scale(1)}
+ 15%{transform:scale(1.18)}
+ 30%{transform:scale(1)}
+ 45%{transform:scale(1.12)}
+ 60%{transform:scale(1)}
+}
+@keyframes fadeup{
+ from{opacity:0;transform:translateY(25px)}
+ to{opacity:1;transform:translateY(0)}
+}
 @media(max-width:480px){
  .panel{padding:28px 20px;border-radius:20px}
  .gallery{grid-template-columns:1fr}
- .photo{min-height:220px}
+ .photo{height:300px}
 }
 </style>
 </head>
+
 <body>
+
+<!-- DOOR 0: INTRO -->
 
 <div class="screen active" id="s0">
 <div class="stars"></div>
@@ -142,48 +179,59 @@ input:focus{border-color:#c3a7ff}
 </div>
 </div>
 
+<!-- DOOR 1: MEMORY -->
+
 <div class="screen" id="s1">
 <div class="stars"></div>
 <div class="panel">
 <div class="eyebrow">Door 01 · Memory</div>
-<div class="door active">
 <h2>What am I?</h2>
-<p class="sub">I am not a place, yet you find me in moments.<br>
+<p class="sub">
+I am not a place, yet you find me in moments.<br>
 I cannot be touched, yet I can feel so real.<br>
 Sometimes a single song brings me back.<br><br>
-What am I?</p>
+What am I?
+</p>
 <input id="a1" placeholder="Your answer...">
 <button onclick="check(1)">Unlock Door 1</button>
 <div class="msg" id="m1"></div>
 </div>
 </div>
-</div>
+
+<!-- DOOR 2: MOON -->
 
 <div class="screen" id="s2">
 <div class="stars"></div>
 <div class="panel">
 <div class="eyebrow">Door 02 · Moon</div>
 <h2>A little mystery</h2>
-<p class="sub">I follow the night, yet I never walk.<br>
+<p class="sub">
+I follow the night, yet I never walk.<br>
 I change my shape, but I am still the same.<br>
 I shine without a flame.<br><br>
-Who am I?</p>
+Who am I?
+</p>
 <input id="a2" placeholder="Your answer...">
 <button onclick="check(2)">Unlock Door 2</button>
 <div class="msg" id="m2"></div>
 </div>
 </div>
 
+<!-- DOOR 3: LETTER -->
+
 <div class="screen" id="s3">
 <div class="stars"></div>
 <div class="panel">
 <div class="eyebrow">Door 03 · Secret letter</div>
 <h2>A word to enter</h2>
-<p class="sub">Some feelings don't need a thousand words.<br>
-One little word can unlock this door.</p>
+<p class="sub">
+Some feelings don't need a thousand words.<br>
+One little word can unlock this door.
+</p>
 <input id="a3" placeholder="The secret word...">
 <button onclick="check(3)">Open the letter</button>
 <div class="msg" id="m3"></div>
+
 <div id="letter3" style="display:none">
 <div class="divider"></div>
 <div class="letter">Dear you,
@@ -203,6 +251,8 @@ Someone who made this just for you ❤️</div>
 </div>
 </div>
 
+<!-- DOOR 4: PHOTOS & CHALLENGES -->
+
 <div class="screen" id="s4">
 <div class="stars"></div>
 <div class="panel">
@@ -211,20 +261,17 @@ Someone who made this just for you ❤️</div>
 <p class="sub">Every picture has a story.<br>Maybe these three will tell one too.</p>
 
 <div class="gallery">
-<div class="photo" id="p1">
+<div class="photo">
 <img src="IMG-20261121-WA0001.jpg" alt="Memory One">
 </div>
-
-<div class="photo" id="p2">
+<div class="photo">
 <img src="IMG-20261121-WA0002.jpg" alt="Memory Two">
 </div>
-
-<div class="photo" id="p3">
+<div class="photo">
 <img src="IMG-20261121-WA0008.jpg" alt="Memory Three">
 </div>
 </div>
 
-<p class="note">You can replace these three boxes with your own photographs.</p>
 <div class="divider"></div>
 <h2>Three little challenges</h2>
 
@@ -251,14 +298,18 @@ Someone who made this just for you ❤️</div>
 </div>
 </div>
 
+<!-- DOOR 5: VAULT -->
+
 <div class="screen" id="s5">
 <div class="stars"></div>
 <div class="panel">
 <div class="eyebrow">Door 05 · The secret vault</div>
 <h2>One final code</h2>
-<p class="sub">You've made it this far.<br>
+<p class="sub">
+You've made it this far.<br>
 But the next door has a secret lock.<br>
-Four numbers. A little mystery.</p>
+Four numbers. A little mystery.
+</p>
 <div class="vault">✦ ✦ ✦</div>
 <input id="a5" inputmode="numeric" maxlength="4" placeholder="Enter the 4-digit code">
 <button onclick="check(5)">Unlock the vault</button>
@@ -267,17 +318,33 @@ Four numbers. A little mystery.</p>
 </div>
 </div>
 
+<!-- DOOR 6: CINEMATIC FINAL -->
+
 <div class="screen" id="s6">
 <div class="stars"></div>
 <div class="panel">
+
 <div class="eyebrow">Door 06 · The final chapter</div>
+
+<div class="final-heading">
 <h1>You've found<br>the last door.</h1>
-<p class="sub">Some journeys end with a destination.<br>
-Some end with a feeling.</p>
+</div>
+
+<span class="final-heart">❤️</span>
+
+<div class="final-sub">
+<p>Some journeys end with a destination.</p>
+<p>Some end with a feeling.</p>
+</div>
+
 <button onclick="reveal()">Reveal your surprise ❤️</button>
-<div id="final" style="display:none">
+
+<div id="final">
+
 <div class="divider"></div>
-<div class="finalText">If I could gift you one thing,
+
+<div class="finalText">
+If I could gift you one thing,
 it would be the ability to see yourself through my eyes.
 
 Then you would understand how rare,
@@ -293,82 +360,95 @@ can make life beautiful.
 This little universe was made
 just to remind you of that.
 
-❤️</div>
+❤️
+</div>
+
 <div class="divider"></div>
-<h2>End of the journey.</h2>
-<p class="sub">Or maybe just the beginning of another beautiful story.</p>
+
+<span class="final-heart">💗</span>
+
+<div class="ending">End of the journey.</div>
+
+<p class="sub">
+Or maybe just the beginning of another beautiful story.
+</p>
+
+<div class="small-glow">MADE WITH LOVE</div>
+
 </div>
 </div>
 </div>
 
 <script>
 function go(n){
-  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
-  document.getElementById('s'+n).classList.add('active');
-  window.scrollTo(0,0);
+ document.querySelectorAll('.screen')
+ .forEach(s=>s.classList.remove('active'));
+ document.getElementById('s'+n).classList.add('active');
+ window.scrollTo(0,0);
 }
 
 function norm(v){
-  return v.toLowerCase().trim().replace(/[.,!?]/g,'');
+ return v.toLowerCase().trim().replace(/[.,!?]/g,'');
 }
 
 function setMsg(n,t){
-  document.getElementById('m'+n).textContent=t;
+ document.getElementById('m'+n).textContent=t;
 }
 
 function check(n){
-  let v=norm(document.getElementById('a'+n).value);
-  let ok=false;
+ let v=norm(document.getElementById('a'+n).value);
+ let ok=false;
 
-  if(n===1){
-    ok=['memory','memories','a memory'].includes(v);
-    if(ok)go(2);
+ if(n===1){
+  ok=['memory','memories','a memory'].includes(v);
+  if(ok)go(2);
+ }
+ if(n===2){
+  ok=['moon','the moon'].includes(v);
+  if(ok)go(3);
+ }
+ if(n===3){
+  ok=['love','affection'].includes(v);
+  if(ok){
+   document.getElementById('letter3').style.display='block';
+   setMsg(3,'The letter is unlocked ❤️');
   }
-  if(n===2){
-    ok=['moon','the moon'].includes(v);
-    if(ok)go(3);
-  }
-  if(n===3){
-    ok=['love','affection'].includes(v);
-    if(ok){
-      document.getElementById('letter3').style.display='block';
-      setMsg(3,'The letter is unlocked ❤️');
-    }
-  }
-  if(n===5){
-    ok=v==='2468';
-    if(ok)go(6);
-  }
+ }
+ if(n===5){
+  ok=v==='2468';
+  if(ok)go(6);
+ }
 
-  if(!ok){
-    setMsg(n,'Not quite! Try again ✨');
-  }
+ if(!ok)setMsg(n,'Not quite! Try again ✨');
 }
 
 function check4(){
-  let x=norm(document.getElementById('c1').value);
-  let y=norm(document.getElementById('c2').value);
-  let z=norm(document.getElementById('c3').value);
+ let x=norm(document.getElementById('c1').value);
+ let y=norm(document.getElementById('c2').value);
+ let z=norm(document.getElementById('c3').value);
 
-  let one=['smile','a smile','happiness'].includes(x);
-  let two=['silence','a look','eye contact','eyes','a smile'].includes(y);
-  let three=['forever','eternity','always'].includes(z);
+ let one=['smile','a smile','happiness'].includes(x);
+ let two=['silence','a look','eye contact','eyes','a smile'].includes(y);
+ let three=['forever','eternity','always'].includes(z);
 
-  if(one&&two&&three){
-    setMsg(4,'All three challenges completed! ❤️');
-    setTimeout(()=>go(5),1000);
-  }else{
-    let msg=[];
-    if(!one)msg.push('Challenge 1');
-    if(!two)msg.push('Challenge 2');
-    if(!three)msg.push('Challenge 3');
-    setMsg(4,'Try again: '+msg.join(', '));
-  }
+ if(one&&two&&three){
+  setMsg(4,'All three challenges completed! ❤️');
+  setTimeout(()=>go(5),1000);
+ }else{
+  let msg=[];
+  if(!one)msg.push('Challenge 1');
+  if(!two)msg.push('Challenge 2');
+  if(!three)msg.push('Challenge 3');
+  setMsg(4,'Try again: '+msg.join(', '));
+ }
 }
 
 function reveal(){
-  document.getElementById('final').style.display='block';
+ let f=document.getElementById('final');
+ f.classList.add('show');
+ f.style.display='block';
 }
 </script>
+
 </body>
 </html>
