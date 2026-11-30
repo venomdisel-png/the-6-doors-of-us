@@ -10,7 +10,7 @@
 *{box-sizing:border-box}
 body{
 margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 40%,#27152c,#101019 45%,#050507);
-color:#f5f0f5;font-family:'DM Sans',sans-serif;overflow:hidden
+color:#f5f0f5;font-family:'DM Sans',sans-serif;overflow:auto
 }
 .stars{
 position:fixed;inset:0;pointer-events:none;
@@ -34,6 +34,12 @@ margin-top:15px;background:rgba(255,255,255,.04);border:1px solid #72577e;border
 }
 input:focus{border-color:#d5a9e5}
 .hidden{display:none}
+.letter{
+border:1px solid rgba(205,165,220,.25);
+padding:25px;border-radius:18px;
+background:rgba(255,255,255,.025);
+text-align:left;margin-top:20px
+}
 </style>
 </head>
 <body>
@@ -53,13 +59,11 @@ input:focus{border-color:#d5a9e5}
 <div class="small">Door 01 · The First Secret</div>
 <h1>A Little Mystery</h1>
 <div class="line"></div>
-<p>
-I am not a place, yet you find me in moments.<br>
+<p>I am not a place, yet you find me in moments.<br>
 I cannot be held, yet I stay with you.<br>
 Sometimes a single song brings me back.<br><br>
-<em>What am I?</em>
-</p>
-<input id="answer1" placeholder="Enter your answer..." autocomplete="off">
+<em>What am I?</em></p>
+<input id="answer1" placeholder="Enter your answer...">
 <button onclick="check1()">UNLOCK ✦</button>
 <p id="msg1"></p>
 </div>
@@ -68,11 +72,7 @@ Sometimes a single song brings me back.<br><br>
 <div class="small">Door 01 · Unlocked</div>
 <h1>You Found It.</h1>
 <div class="line"></div>
-<p>
-Some memories never really leave us.<br>
-They quietly become a part of who we are.<br><br>
-And this is just the first door.
-</p>
+<p>Some memories never really leave us.<br>They quietly become a part of who we are.</p>
 <button onclick="show('door2')">OPEN DOOR TWO ✦</button>
 </div>
 
@@ -80,13 +80,11 @@ And this is just the first door.
 <div class="small">Door 02 · Memory Lane</div>
 <h1>Look Up.</h1>
 <div class="line"></div>
-<p>
-I appear when the sky becomes dark.<br>
+<p>I appear when the sky becomes dark.<br>
 I have no voice, but poets speak of me.<br>
 I change my shape, yet I remain the same.<br><br>
-<em>Who am I?</em>
-</p>
-<input id="answer2" placeholder="Enter your answer..." autocomplete="off">
+<em>Who am I?</em></p>
+<input id="answer2" placeholder="Enter your answer...">
 <button onclick="check2()">UNLOCK ✦</button>
 <p id="msg2"></p>
 </div>
@@ -95,20 +93,48 @@ I change my shape, yet I remain the same.<br><br>
 <div class="small">Door 02 · Unlocked</div>
 <h1>A Quiet Thought.</h1>
 <div class="line"></div>
-<p>
-If I could save one moment from the universe,<br>
+<p>If I could save one moment from the universe,<br>
 I would save the ones that make us smile<br>
-without even knowing why.<br><br>
-Some moments are worth keeping forever.
+without even knowing why.</p>
+<button onclick="show('door3')">OPEN DOOR THREE ✦</button>
+</div>
+
+<div id="door3" class="hidden">
+<div class="small">Door 03 · The Secret Letter</div>
+<h1>A Letter<br>For You.</h1>
+<div class="line"></div>
+<p>Before the letter opens,<br>one little key is needed.</p>
+<p><em>What do we call the feeling that makes the world softer?</em></p>
+<input id="answer3" placeholder="Enter the secret word...">
+<button onclick="check3()">OPEN LETTER ✦</button>
+<p id="msg3"></p>
+</div>
+
+<div id="letter" class="hidden">
+<div class="small">Door 03 · Unlocked</div>
+<h1>Dear You.</h1>
+<div class="line"></div>
+<div class="letter">
+<p>
+If this little journey has made you smile even once,<br>
+then it has already fulfilled its purpose.<br><br>
+Some people make ordinary days feel extraordinary.<br>
+Some memories become little treasures.<br><br>
+And sometimes, the most beautiful things<br>
+are the ones we never planned.<br><br>
+You are a story worth reading slowly.<br>
+Not just today, but again and again.<br><br>
+<em>With a little warmth, always. ♥</em>
 </p>
-<button onclick="show('next')">CONTINUE ✦</button>
+</div>
+<button onclick="show('next')">CONTINUE THE JOURNEY ✦</button>
 </div>
 
 <div id="next" class="hidden">
-<div class="small">The journey continues</div>
-<h1>Door Three</h1>
+<div class="small">Three doors opened</div>
+<h1>Door Four</h1>
 <div class="line"></div>
-<p>Another secret is waiting.<br>We will build it next.</p>
+<p>The next chapter will hold photographs,<br>little challenges and memories.</p>
 </div>
 
 </div>
@@ -135,6 +161,15 @@ if(['moon','the moon'].includes(a)){
 show('success2');
 }else{
 document.getElementById('msg2').innerText='Look carefully at the clue... ✦';
+}
+}
+
+function check3(){
+let a=document.getElementById('answer3').value.trim().toLowerCase();
+if(['love','affection'].includes(a)){
+show('letter');
+}else{
+document.getElementById('msg3').innerText='A little hint: it begins with L ♥';
 }
 }
 </script>
