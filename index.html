@@ -3,495 +3,461 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The 6 Doors of Us</title>
 
-}
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap');
 
-  </style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap');
+* {
+  box-sizing: border-box;
+}
 
-*{box-sizing:border-box;margin:0;padding:0}
-body{
- background:#090910;color:white;
- font-family:'DM Sans',sans-serif;
- min-height:100vh;overflow-x:hidden
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: #fff;
+  background: #080612;
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
 }
-.screen{
- min-height:100vh;display:none;align-items:center;
- justify-content:center;padding:25px 16px;
- position:relative;overflow:hidden
-}
-.screen.active{display:flex}
-.screen:before{
- content:"";position:absolute;width:350px;height:350px;
- border-radius:50%;filter:blur(100px);opacity:.18;
- top:-100px;left:-100px;pointer-events:none
-}
-.panel{
- width:min(100%,680px);position:relative;z-index:1;
- background:rgba(255,255,255,.045);
- border:1px solid rgba(255,255,255,.12);
- border-radius:24px;padding:35px 24px;
- backdrop-filter:blur(14px);
- box-shadow:0 25px 90px rgba(0,0,0,.25)
-}
-h1,h2{
- font-family:'Playfair Display',serif;
- font-weight:400;line-height:1.25
-}
-h1{font-size:clamp(36px,8vw,60px)}
-h2{font-size:clamp(28px,6vw,42px)}
-p{line-height:1.8;color:#d1d1df}
-.eyebrow{
- letter-spacing:4px;text-transform:uppercase;
- font-size:11px;color:#b6a5e8;margin-bottom:20px
-}
-.sub{margin:20px 0 26px}
-button{
- border:0;border-radius:30px;padding:14px 24px;
- font-family:inherit;font-size:14px;font-weight:600;
- color:#111;background:white;cursor:pointer;
- transition:.25s;margin-top:12px
-}
-button:hover{transform:translateY(-2px);opacity:.92}
-input{
- display:block;width:100%;padding:15px 17px;
- margin-top:14px;border-radius:12px;
- border:1px solid rgba(255,255,255,.18);
- background:rgba(0,0,0,.3);color:white;
- font-size:16px;outline:none
-}
-input:focus{border-color:#c3a7ff}
-.note{font-size:13px;color:#aaa9bd;margin-top:16px}
-.msg{margin-top:18px;min-height:24px;color:#f7b6d2}
-.gallery{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:12px;margin:22px 0
-}
-.photo{
- height:240px;border-radius:15px;
- border:1px solid rgba(255,255,255,.15);
- background:linear-gradient(135deg,#223343,#455269,#8d6178);
- overflow:hidden
-}
-.photo img{
- width:100%;height:100%;object-fit:cover;
- display:block;transition:transform .5s
-}
-.photo img:hover{transform:scale(1.05)}
-.challenge{
- margin-top:24px;padding-top:20px;
- border-top:1px solid rgba(255,255,255,.12)
-}
-.challenge p{margin-bottom:5px}
-.divider{
- height:1px;background:rgba(255,255,255,.12);
- margin:25px 0
-}
-.letter{
- white-space:pre-line;line-height:2;color:#f1ddec;
- font-family:'Playfair Display',serif;font-size:19px
-}
-.vault{
- letter-spacing:12px;font-size:30px;
- font-family:'Playfair Display',serif;color:#f7d58b;
- margin:20px 0
-}
-.stars{
- position:absolute;inset:0;pointer-events:none;
- background-image:
- radial-gradient(1px 1px at 15% 20%,white 50%,transparent),
- radial-gradient(2px 2px at 70% 30%,white 50%,transparent),
- radial-gradient(1px 1px at 40% 75%,white 50%,transparent),
- radial-gradient(2px 2px at 88% 80%,white 50%,transparent),
- radial-gradient(1px 1px at 55% 50%,white 50%,transparent),
- radial-gradient(1px 1px at 25% 90%,white 50%,transparent);
- opacity:.6
-}
-#s0{background:radial-gradient(ellipse at bottom,#302050,#0b0b18 70%)}
-#s0:before{background:#8457d9}
-#s1{background:radial-gradient(ellipse at top,#152d54,#080c19 75%)}
-#s1:before{background:#326bc8}
-#s2{background:radial-gradient(ellipse at bottom,#48202e,#120b14 75%)}
-#s2:before{background:#c34d84}
-#s3{background:radial-gradient(ellipse at top,#174338,#071410 75%)}
-#s3:before{background:#42ba8c}
-#s4{background:radial-gradient(ellipse at bottom,#48351b,#120e08 75%)}
-#s4:before{background:#db9c3a}
-#s5{background:radial-gradient(ellipse at top,#482039,#100710 75%)}
-#s5:before{background:#d84883}
-#s6{background:radial-gradient(ellipse at bottom,#45203b,#0c0915 75%)}
-#s6:before{background:#ad48a2}
 
-#s6 .panel{text-align:center}
-#s6 .final-heart{
- font-size:55px;display:block;margin:25px auto;
- animation:heartbeat 1.8s infinite;
- filter:drop-shadow(0 0 18px #ff4d9d)
+/* MOVING PINK PURPLE BLUE NEBULA */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  z-index: 0;
+  pointer-events: none;
+
+  background:
+    radial-gradient(ellipse at 20% 30%, rgba(255,70,180,.32), transparent 45%),
+    radial-gradient(ellipse at 80% 20%, rgba(130,70,255,.30), transparent 45%),
+    radial-gradient(ellipse at 60% 75%, rgba(255,30,140,.25), transparent 40%),
+    radial-gradient(ellipse at 30% 80%, rgba(60,120,255,.22), transparent 45%);
+
+  filter: blur(55px);
+  animation: galaxyDrift 18s ease-in-out infinite alternate;
 }
-#s6 .final-heading{animation:fadeup 1.5s ease both}
-#s6 .final-sub{animation:fadeup 2s ease both}
-#s6 #final{display:none;margin-top:30px}
-#s6 #final.show{display:block;animation:fadeup 2s ease both}
-#s6 .finalText{
- font-family:'Playfair Display',serif;
- font-size:clamp(19px,4.5vw,26px);
- line-height:2;color:#ffe5f1;
- white-space:pre-line;text-align:center
+
+@keyframes galaxyDrift {
+  0% { transform: translate(-5%,-3%) scale(1); }
+  50% { transform: translate(4%,5%) scale(1.12); }
+  100% { transform: translate(-3%,2%) scale(1.06); }
 }
-#s6 .ending{
- margin-top:30px;color:#f4b4d9;
- font-family:'Playfair Display',serif;font-size:23px
+
+/* STARS */
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+
+  background-image:
+    radial-gradient(2px 2px at 20% 30%, white, transparent),
+    radial-gradient(2px 2px at 70% 60%, white, transparent),
+    radial-gradient(1px 1px at 50% 80%, white, transparent),
+    radial-gradient(2px 2px at 90% 20%, white, transparent),
+    radial-gradient(1px 1px at 30% 70%, white, transparent),
+    radial-gradient(2px 2px at 60% 15%, white, transparent);
+
+  background-size: 350px 350px;
+  animation: twinkle 5s ease-in-out infinite alternate;
 }
-#s6 .small-glow{
- letter-spacing:4px;font-size:11px;color:#d6a5ca;
- margin-top:20px
+
+@keyframes twinkle {
+  from { opacity: .35; }
+  to { opacity: 1; }
 }
-@keyframes heartbeat{
- 0%,100%{transform:scale(1)}
- 15%{transform:scale(1.18)}
- 30%{transform:scale(1)}
- 45%{transform:scale(1.12)}
- 60%{transform:scale(1)}
+
+/* LAYOUT */
+
+.container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 100vh;
+  padding: 35px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-@keyframes fadeup{
- from{opacity:0;transform:translateY(25px)}
- to{opacity:1;transform:translateY(0)}
+
+.page {
+  display: none;
+  width: 100%;
+  max-width: 750px;
+  margin: auto;
+  text-align: center;
+  animation: fadeIn 1s ease;
 }
-@media(max-width:480px){
- .panel{padding:28px 20px;border-radius:20px}
- .gallery{grid-template-columns:1fr}
- .photo{height:300px}
+
+.page.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.small {
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-size: 11px;
+  color: #e7b6ff;
+}
+
+h1, h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
+}
+
+h1 {
+  font-size: clamp(45px, 9vw, 85px);
+  line-height: 1.05;
+  margin: 20px 0;
+}
+
+h2 {
+  font-size: clamp(34px, 7vw, 55px);
+  margin: 15px 0;
+}
+
+p {
+  color: #e0d8e9;
+  line-height: 1.9;
+  font-size: 16px;
+}
+
+.line {
+  color: #f4d8ff;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 23px;
+}
+
+button {
+  border: 1px solid rgba(255,255,255,.35);
+  background: rgba(255,255,255,.08);
+  color: white;
+  padding: 14px 27px;
+  margin: 12px 6px;
+  border-radius: 30px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+button:hover {
+  background: rgba(255,255,255,.2);
+  transform: translateY(-2px);
+}
+
+.photo {
+  width: 100%;
+  max-width: 420px;
+  max-height: 500px;
+  object-fit: contain;
+  border-radius: 18px;
+  margin: 18px auto;
+  box-shadow: 0 0 35px rgba(255,100,200,.15);
+}
+
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.gallery img {
+  width: 100%;
+  max-width: 220px;
+  height: 270px;
+  object-fit: cover;
+  border-radius: 15px;
+  border: 1px solid rgba(255,255,255,.15);
+}
+
+.card {
+  border: 1px solid rgba(255,255,255,.15);
+  background: rgba(255,255,255,.045);
+  padding: 25px;
+  border-radius: 20px;
+  margin: 20px 0;
+  backdrop-filter: blur(5px);
+}
+
+.heart {
+  font-size: 45px;
+  animation: heartbeat 2s infinite;
+}
+
+@keyframes heartbeat {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+
+.footer {
+  margin-top: 35px;
+  font-size: 12px;
+  color: #bbaacb;
+}
+
+@media(max-width:600px) {
+  .gallery img {
+    max-width: 85%;
+    height: auto;
+  }
+  button {
+    max-width: 100%;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<!-- DOOR 0: INTRO -->
-
-<div class="screen active" id="s0">
 <div class="stars"></div>
-<div class="panel">
-<div class="eyebrow">A little universe made for you</div>
-<h1>The 6 Doors<br>of Us</h1>
-<p class="sub">Six doors. Six little secrets.<br>And one journey that belongs to you.</p>
-<button onclick="go(1)">Begin the journey →</button>
-</div>
-</div>
 
-<!-- DOOR 1: MEMORY -->
+<audio id="music" loop>
+  <source src="smusic.mp3" type="audio/mpeg">
+</audio>
 
-<div class="screen" id="s1">
-<div class="stars"></div>
-<div class="panel">
-<div class="eyebrow">Door 01 · Memory</div>
-<h2>What am I?</h2>
-<p class="sub">
-I am not a place, yet you find me in moments.<br>
-I cannot be touched, yet I can feel so real.<br>
-Sometimes a single song brings me back.<br><br>
-What am I?
-</p>
-<input id="a1" placeholder="Your answer...">
-<button onclick="check(1)">Unlock Door 1</button>
-<div class="msg" id="m1"></div>
-</div>
-</div>
+<div class="container">
 
-<!-- DOOR 2: MOON -->
+<!-- OPENING -->
 
-<div class="screen" id="s2">
-<div class="stars"></div>
-<div class="panel">
-<div class="eyebrow">Door 02 · Moon</div>
-<h2>A little mystery</h2>
-<p class="sub">
-I follow the night, yet I never walk.<br>
-I change my shape, but I am still the same.<br>
-I shine without a flame.<br><br>
-Who am I?
-</p>
-<input id="a2" placeholder="Your answer...">
-<button onclick="check(2)">Unlock Door 2</button>
-<div class="msg" id="m2"></div>
-</div>
-</div>
+<section class="page active" id="page0">
+  <div class="heart">♡</div>
+  <p class="small">A little universe made for you</p>
 
-<!-- DOOR 3: LETTER -->
+  <h1>The 6 Doors<br>of Us</h1>
 
-<div class="screen" id="s3">
-<div class="stars"></div>
-<div class="panel">
-<div class="eyebrow">Door 03 · Secret letter</div>
-<h2>A word to enter</h2>
-<p class="sub">
-Some feelings don't need a thousand words.<br>
-One little word can unlock this door.
-</p>
-<input id="a3" placeholder="The secret word...">
-<button onclick="check(3)">Open the letter</button>
-<div class="msg" id="m3"></div>
+  <p>Six doors. Six little secrets.<br>
+  And one journey that belongs to you.</p>
 
-<div id="letter3" style="display:none">
-<div class="divider"></div>
-<div class="letter">Dear you,
+  <button onclick="startJourney()">Begin the journey →</button>
+  <button onclick="toggleMusic()">🎵 Play Music</button>
+</section>
 
-If this little journey has made you smile even once, then it has already done what I wanted.
+<!-- DOOR ONE -->
 
-Some people become beautiful chapters in our lives. Some become the reason ordinary days feel a little extraordinary.
+<section class="page" id="page1">
+  <p class="small">Door 01</p>
+  <h2>The Beginning</h2>
 
-And sometimes, the best things in life are the ones we never planned.
+  <div class="card">
+    <p class="line">Every beautiful story begins somewhere.</p>
+    <p>
+      Maybe ours didn't begin with a perfect moment.
+      Maybe it began with little conversations,
+      small smiles and things we never planned.
+    </p>
+    <p>But somehow, it became something worth remembering.</p>
+  </div>
 
-This letter is a small reminder that you are special.
+  <p class="line">Your first secret word is: MEMORY</p>
 
-With a little love,
-Someone who made this just for you ❤️</div>
-<button onclick="go(4)">Continue to Door 4 →</button>
-</div>
-</div>
-</div>
+  <button onclick="nextPage(2)">Open the next door →</button>
+</section>
 
-<!-- DOOR 4: PHOTOS & CHALLENGES -->
+<!-- DOOR TWO -->
 
-<div class="screen" id="s4">
-<div class="stars"></div>
-<div class="panel">
-<div class="eyebrow">Door 04 · Gallery</div>
-<h2>Little moments</h2>
-<p class="sub">Every picture has a story.<br>Maybe these three will tell one too.</p>
+<section class="page" id="page2">
+  <p class="small">Door 02</p>
+  <h2>A Little Mystery</h2>
 
-<div class="gallery">
-<div class="photo">
-<img src="IMG-20261121-WA0001.jpg" alt="Memory One">
-</div>
-<div class="photo">
-<img src="IMG-20261121-WA0002.jpg" alt="Memory Two">
-</div>
-<div class="photo">
-<img src="IMG-20261121-WA0008.jpg" alt="Memory Three">
-</div>
-</div>
+  <div class="card">
+    <p>
+      I appear at night but I am not a lamp.
+      I change my shape but I am always the same.
+      I have inspired countless love stories.
+    </p>
 
-<div class="divider"></div>
-<h2>Three little challenges</h2>
+    <p class="line">Who am I?</p>
 
-<div class="challenge">
-<p><b>Challenge 1</b></p>
-<p>What word makes a bad day feel a little better?</p>
-<input id="c1" placeholder="Answer...">
-</div>
+    <p>Hint: Look up at the sky.</p>
+  </div>
 
-<div class="challenge">
-<p><b>Challenge 2</b></p>
-<p>What can bring two people closer without saying a word?</p>
-<input id="c2" placeholder="Answer...">
-</div>
+  <button onclick="showAnswer()">Reveal the answer</button>
 
-<div class="challenge">
-<p><b>Challenge 3</b></p>
-<p>What is the word for something you wish could last forever?</p>
-<input id="c3" placeholder="Answer...">
-</div>
+  <p id="answer2" style="display:none;">
+    🌙 The Moon — your secret word is MOON.
+  </p>
 
-<button onclick="check4()">Complete the challenges</button>
-<div class="msg" id="m4"></div>
-</div>
-</div>
+  <button onclick="nextPage(3)">Continue →</button>
+</section>
 
-<!-- DOOR 5: VAULT -->
+<!-- DOOR THREE -->
 
-<div class="screen" id="s5">
-<div class="stars"></div>
-<div class="panel">
-<div class="eyebrow">Door 05 · The secret vault</div>
-<h2>One final code</h2>
-<p class="sub">
-You've made it this far.<br>
-But the next door has a secret lock.<br>
-Four numbers. A little mystery.
-</p>
-<div class="vault">✦ ✦ ✦</div>
-<input id="a5" inputmode="numeric" maxlength="4" placeholder="Enter the 4-digit code">
-<button onclick="check(5)">Unlock the vault</button>
-<div class="msg" id="m5"></div>
-<p class="note">Hint: The creator of this website has chosen a secret code.</p>
-</div>
-</div>
+<section class="page" id="page3">
+  <p class="small">Door 03</p>
+  <h2>Another Secret</h2>
 
-<!-- DOOR 6: CINEMATIC FINAL -->
+  <div class="card">
+    <p class="line">Some things don't need a reason.</p>
 
-<div class="screen" id="s6">
-<div class="stars"></div>
-<div class="panel">
+    <p>
+      Sometimes happiness is just a simple moment,
+      a familiar voice, a smile or someone
+      who makes an ordinary day feel different.
+    </p>
 
-<div class="eyebrow">Door 06 · The final chapter</div>
+    <p>Some feelings are better felt than explained.</p>
+  </div>
 
-<div class="final-heading">
-<h1>You've found<br>the last door.</h1>
-</div>
+  <button onclick="nextPage(4)">Continue the journey →</button>
+</section>
 
-<span class="final-heart">❤️</span>
+<!-- DOOR FOUR -->
 
-<div class="final-sub">
-<p>Some journeys end with a destination.</p>
-<p>Some end with a feeling.</p>
-</div>
+<section class="page" id="page4">
+  <p class="small">Door 04</p>
+  <h2>Little Memories</h2>
 
-<button onclick="reveal()">Reveal your surprise ❤️</button>
+  <div class="card">
+    <p class="line">Three doors opened.</p>
 
-<div id="final">
+    <p>
+      The next chapter will hold photographs,
+      little challenges and memories.
+    </p>
 
-<div class="divider"></div>
+    <p>Because some moments deserve their own little place.</p>
+  </div>
 
-<div class="finalText">
-If I could gift you one thing,
-it would be the ability to see yourself through my eyes.
+  <button onclick="nextPage(5)">See our memories →</button>
+</section>
 
-Then you would understand how rare,
-how wonderful,
-and how truly special you are.
+<!-- DOOR FIVE -->
 
-No grand words can make a moment perfect.
-But a little kindness,
-a little laughter,
-and a little love
-can make life beautiful.
+<section class="page" id="page5">
+  <p class="small">Door 05</p>
+  <h2>Our Little World</h2>
 
-This little universe was made
-just to remind you of that.
+  <div class="gallery">
+    <img src="IMG-20261121-WA0001.jpg" alt="Memory one">
+    <img src="IMG-20261121-WA0002.jpg" alt="Memory two">
+    <img src="IMG-20261121-WA0008.jpg" alt="Memory three">
+  </div>
 
-❤️
-</div>
+  <div class="card">
+    <p class="line">Pictures may capture moments.</p>
 
-<div class="divider"></div>
+    <p>
+      But the feelings behind them,
+      the laughter, the little details
+      and the memories we carry
+      are what make them special.
+    </p>
 
-<span class="final-heart">💗</span>
+    <p>This little world is only beginning.</p>
+  </div>
 
-<div class="ending">End of the journey.</div>
+  <button onclick="nextPage(6)">One last door →</button>
+</section>
 
-<p class="sub">
-Or maybe just the beginning of another beautiful story.
-</p>
+<!-- DOOR SIX -->
 
-<div class="small-glow">MADE WITH LOVE</div>
+<section class="page" id="page6">
+  <p class="small">Door 06 · The final chapter</p>
+  <h2>You've found the last door.</h2>
 
-</div>
-</div>
+  <div class="card">
+    <p class="line">
+      Six doors.<br>
+      One little journey.
+    </p>
+
+    <p>
+      And if there is one thing I would like
+      you to take from this little world,
+      it is that some people make life
+      a little softer, brighter and more beautiful.
+    </p>
+  </div>
+
+  <button onclick="revealSurprise()">Reveal your surprise ❤️</button>
+
+  <div id="surprise" style="display:none;">
+    <div class="heart">💗</div>
+
+    <div class="card">
+      <h2>To You</h2>
+
+      <p class="line">
+        If I could save little moments
+        and turn them into stars,
+        I would make a whole universe
+        just to remind you how special you are.
+      </p>
+
+      <p>
+        Thank you for being part of this little story.
+        Thank you for the moments, the smiles,
+        the memories and the things
+        that words can never fully explain.
+      </p>
+
+      <p class="line">
+        End of the journey.<br>
+        Or maybe just the beginning
+        of another beautiful story.
+      </p>
+
+      <div class="heart">♡</div>
+    </div>
+  </div>
+</section>
+
 </div>
 
 <script>
-function go(n){
- document.querySelectorAll('.screen')
- .forEach(s=>s.classList.remove('active'));
- document.getElementById('s'+n).classList.add('active');
- window.scrollTo(0,0);
+let currentPage = 0;
+
+function showPage(number) {
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.remove('active');
+  });
+
+  document.getElementById('page' + number).classList.add('active');
+  currentPage = number;
+
+  window.scrollTo({top:0, behavior:'smooth'});
 }
 
-function norm(v){
- return v.toLowerCase().trim().replace(/[.,!?]/g,'');
+function startJourney() {
+  showPage(1);
+  const music = document.getElementById('music');
+  music.play().catch(() => {});
 }
 
-function setMsg(n,t){
- document.getElementById('m'+n).textContent=t;
+function nextPage(number) {
+  showPage(number);
 }
 
-function check(n){
- let v=norm(document.getElementById('a'+n).value);
- let ok=false;
+function toggleMusic() {
+  const music = document.getElementById('music');
 
- if(n===1){
-  ok=['memory','memories','a memory'].includes(v);
-  if(ok)go(2);
- }
- if(n===2){
-  ok=['moon','the moon'].includes(v);
-  if(ok)go(3);
- }
- if(n===3){
-  ok=['love','affection'].includes(v);
-  if(ok){
-   document.getElementById('letter3').style.display='block';
-   setMsg(3,'The letter is unlocked ❤️');
+  if (music.paused) {
+    music.play();
+  } else {
+    music.pause();
   }
- }
- if(n===5){
-  ok=v==='2468';
-  if(ok)go(6);
- }
-
- if(!ok)setMsg(n,'Not quite! Try again ✨');
 }
 
-function check4(){
- let x=norm(document.getElementById('c1').value);
- let y=norm(document.getElementById('c2').value);
- let z=norm(document.getElementById('c3').value);
-
- let one=['smile','a smile','happiness'].includes(x);
- let two=['silence','a look','eye contact','eyes','a smile'].includes(y);
- let three=['forever','eternity','always'].includes(z);
-
- if(one&&two&&three){
-  setMsg(4,'All three challenges completed! ❤️');
-  setTimeout(()=>go(5),1000);
- }else{
-  let msg=[];
-  if(!one)msg.push('Challenge 1');
-  if(!two)msg.push('Challenge 2');
-  if(!three)msg.push('Challenge 3');
-  setMsg(4,'Try again: '+msg.join(', '));
- }
+function showAnswer() {
+  document.getElementById('answer2').style.display = 'block';
 }
 
-function reveal(){
- let f=document.getElementById('final');
- f.classList.add('show');
- f.style.display='block';
+function revealSurprise() {
+  document.getElementById('surprise').style.display = 'block';
 }
 </script>
 
 </body>
-<!-- Romantic Background Music -->
-<style>
-  #musicBtn {
-    position: fixed;
-    bottom: 22px;
-    right: 20px;
-    z-index: 9999;
-    background: rgba(30, 20, 40, 0.85);
-    color: white;
-    border: 1px solid #ffb6c1;
-    border-radius: 50px;
-    padding: 14px 20px;
-    font-size: 16px;
-    box-shadow: 0 0 15px rgba(255,182,193,0.5);
-    cursor: pointer;
-  }
-</style>
-
-<audio id="bgMusic" loop>
-  <source src="smusic.mp3" type="audio/mpeg">
-</audio>
-
-<button id="musicBtn" onclick="toggleMusic()">
-  🎵 Play Music
-</button>
-
-<script>
-  function toggleMusic() {
-    const music = document.getElementById("bgMusic");
-    const btn = document.getElementById("musicBtn");
-
-    if (music.paused) {
-      music.play();
-      btn.innerHTML = "⏸ Pause Music";
-    } else {
-      music.pause();
-      btn.innerHTML = "🎵 Play Music";
-    }
-  }
-</script>
 </html>
