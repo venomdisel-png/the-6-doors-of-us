@@ -46,10 +46,10 @@ input:focus{border-color:#d5a9e5}
 <h1>The 6 Doors<br>of Us</h1>
 <div class="line"></div>
 <p>Six doors. A thousand memories.<br>And a little secret waiting to be discovered.</p>
-<button onclick="door1()">ENTER OUR WORLD ✦</button>
+<button onclick="show('door1')">ENTER OUR WORLD ✦</button>
 </div>
 
-<div id="door" class="hidden">
+<div id="door1" class="hidden">
 <div class="small">Door 01 · The First Secret</div>
 <h1>A Little Mystery</h1>
 <div class="line"></div>
@@ -59,12 +59,12 @@ I cannot be held, yet I stay with you.<br>
 Sometimes a single song brings me back.<br><br>
 <em>What am I?</em>
 </p>
-<input id="answer" placeholder="Enter your answer..." autocomplete="off">
-<button onclick="check()">UNLOCK ✦</button>
-<p id="msg"></p>
+<input id="answer1" placeholder="Enter your answer..." autocomplete="off">
+<button onclick="check1()">UNLOCK ✦</button>
+<p id="msg1"></p>
 </div>
 
-<div id="success" class="hidden">
+<div id="success1" class="hidden">
 <div class="small">Door 01 · Unlocked</div>
 <h1>You Found It.</h1>
 <div class="line"></div>
@@ -73,35 +73,69 @@ Some memories never really leave us.<br>
 They quietly become a part of who we are.<br><br>
 And this is just the first door.
 </p>
-<button onclick="next()">CONTINUE ✦</button>
+<button onclick="show('door2')">OPEN DOOR TWO ✦</button>
 </div>
 
-<div id="nextdoor" class="hidden">
+<div id="door2" class="hidden">
+<div class="small">Door 02 · Memory Lane</div>
+<h1>Look Up.</h1>
+<div class="line"></div>
+<p>
+I appear when the sky becomes dark.<br>
+I have no voice, but poets speak of me.<br>
+I change my shape, yet I remain the same.<br><br>
+<em>Who am I?</em>
+</p>
+<input id="answer2" placeholder="Enter your answer..." autocomplete="off">
+<button onclick="check2()">UNLOCK ✦</button>
+<p id="msg2"></p>
+</div>
+
+<div id="success2" class="hidden">
+<div class="small">Door 02 · Unlocked</div>
+<h1>A Quiet Thought.</h1>
+<div class="line"></div>
+<p>
+If I could save one moment from the universe,<br>
+I would save the ones that make us smile<br>
+without even knowing why.<br><br>
+Some moments are worth keeping forever.
+</p>
+<button onclick="show('next')">CONTINUE ✦</button>
+</div>
+
+<div id="next" class="hidden">
 <div class="small">The journey continues</div>
-<h1>Door Two</h1>
+<h1>Door Three</h1>
 <div class="line"></div>
 <p>Another secret is waiting.<br>We will build it next.</p>
 </div>
 
 </div>
 </div>
+
 <script>
-function door1(){
-document.getElementById('opening').classList.add('hidden');
-document.getElementById('door').classList.remove('hidden');
+function show(id){
+document.querySelectorAll('.content > div').forEach(x=>x.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
 }
-function check(){
-let a=document.getElementById('answer').value.trim().toLowerCase();
+
+function check1(){
+let a=document.getElementById('answer1').value.trim().toLowerCase();
 if(['memory','memories','a memory'].includes(a)){
-document.getElementById('door').classList.add('hidden');
-document.getElementById('success').classList.remove('hidden');
+show('success1');
 }else{
-document.getElementById('msg').innerText="Not quite... try again ✦";
+document.getElementById('msg1').innerText='Not quite... try again ✦';
 }
 }
-function next(){
-document.getElementById('success').classList.add('hidden');
-document.getElementById('nextdoor').classList.remove('hidden');
+
+function check2(){
+let a=document.getElementById('answer2').value.trim().toLowerCase();
+if(['moon','the moon'].includes(a)){
+show('success2');
+}else{
+document.getElementById('msg2').innerText='Look carefully at the clue... ✦';
+}
 }
 </script>
 </body>
