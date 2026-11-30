@@ -7,281 +7,396 @@
 <title>The 6 Doors of Us ❤️</title>
 
 <style>
-*{
-  box-sizing:border-box;
+*{box-sizing:border-box}
+
+:root{
+  --accent:#f2a7c8;
+  --glow:rgba(242,167,200,.35);
 }
 
 body{
   margin:0;
   min-height:100vh;
+  color:#fff;
   font-family:Georgia,'Times New Roman',serif;
-  color:white;
+  background:#100b1b;
   overflow-x:hidden;
-  background:#160e27;
-  transition:background 1.5s ease;
+  transition:background 1.3s ease;
 }
 
 body::before{
   content:"";
   position:fixed;
-  inset:-50%;
-  z-index:-2;
+  inset:-35%;
+  z-index:-3;
   background:
-    radial-gradient(circle at 30% 40%,#ff72b6 0%,transparent 30%),
-    radial-gradient(circle at 70% 30%,#8c5cff 0%,transparent 35%),
-    radial-gradient(circle at 50% 80%,#4e9dff 0%,transparent 30%);
-  filter:blur(55px);
-  animation:galaxy 18s infinite alternate;
+    radial-gradient(ellipse at 20% 30%,#7b285c 0%,transparent 40%),
+    radial-gradient(ellipse at 75% 60%,#343d85 0%,transparent 42%),
+    radial-gradient(ellipse at 50% 90%,#3e174b 0%,transparent 45%);
+  filter:blur(65px);
+  animation:nebula 20s ease-in-out infinite alternate;
 }
 
-@keyframes galaxy{
-  0%{transform:translate(-5%,0) rotate(0deg);}
-  100%{transform:translate(5%,5%) rotate(15deg);}
+@keyframes nebula{
+  from{transform:translate(-3%,-2%) scale(1)}
+  to{transform:translate(3%,3%) scale(1.12)}
 }
 
-body.theme1{
-  background:#351427;
-}
-body.theme2{
-  background:#071c38;
-}
-body.theme3{
-  background:#24123f;
-}
-body.theme4{
-  background:#082e27;
-}
-body.theme5{
-  background:#402410;
-}
-body.theme6{
-  background:#3b101c;
-}
-body.themeFinal{
-  background:#270b27;
-}
-body.themeEnd{
-  background:#100d24;
+body.theme1{--accent:#ff9bc5;--glow:rgba(255,125,184,.4);background:#301329}
+body.theme2{--accent:#91baff;--glow:rgba(94,151,255,.4);background:#091c3a}
+body.theme3{--accent:#d0a5ff;--glow:rgba(174,116,255,.4);background:#25113d}
+body.theme4{--accent:#8ce0bd;--glow:rgba(83,222,160,.4);background:#092c25}
+body.theme5{--accent:#ffd080;--glow:rgba(255,184,86,.4);background:#3b2111}
+body.theme6{--accent:#ff9aaa;--glow:rgba(255,91,128,.4);background:#390e1c}
+body.themeFinal{--accent:#ffc0e0;--glow:rgba(255,150,211,.5);background:#2a1032}
+body.themeEnd{--accent:#c2b8ff;--glow:rgba(163,149,255,.4);background:#11102c}
+
+body.theme1::before{background:radial-gradient(ellipse at 50% 50%,#b83f7d,transparent 65%),radial-gradient(ellipse at 20% 20%,#4b225a,transparent 55%)}
+body.theme2::before{background:radial-gradient(ellipse at 50% 50%,#315a9b,transparent 65%),radial-gradient(ellipse at 20% 20%,#172b63,transparent 55%)}
+body.theme3::before{background:radial-gradient(ellipse at 50% 50%,#7043a6,transparent 65%),radial-gradient(ellipse at 20% 20%,#351d69,transparent 55%)}
+body.theme4::before{background:radial-gradient(ellipse at 50% 50%,#287b58,transparent 65%),radial-gradient(ellipse at 20% 20%,#153f39,transparent 55%)}
+body.theme5::before{background:radial-gradient(ellipse at 50% 50%,#a96835,transparent 65%),radial-gradient(ellipse at 20% 20%,#63351e,transparent 55%)}
+body.theme6::before{background:radial-gradient(ellipse at 50% 50%,#a12c4c,transparent 65%),radial-gradient(ellipse at 20% 20%,#50172e,transparent 55%)}
+body.themeFinal::before{background:radial-gradient(ellipse at 50% 50%,#984a91,transparent 65%),radial-gradient(ellipse at 20% 20%,#48245d,transparent 55%)}
+body.themeEnd::before{background:radial-gradient(ellipse at 50% 50%,#514b9d,transparent 65%),radial-gradient(ellipse at 20% 20%,#29234f,transparent 55%)}
+
+/* Cinematic background */
+
+.sky{
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  pointer-events:none;
+  background-image:
+    radial-gradient(1px 1px at 15% 25%,#fff,transparent),
+    radial-gradient(2px 2px at 80% 15%,#fff,transparent),
+    radial-gradient(1px 1px at 45% 70%,#fff,transparent),
+    radial-gradient(1px 1px at 90% 65%,#fff,transparent),
+    radial-gradient(2px 2px at 25% 85%,#fff,transparent);
+  background-size:180px 180px;
+  animation:stars 12s linear infinite;
+  opacity:.65;
 }
 
-body.theme1::before{
-  background:radial-gradient(circle at 50% 50%,#ff8dbb, #541c45, transparent 70%);
-}
-body.theme2::before{
-  background:radial-gradient(circle at 50% 50%,#4b83df, #10295d, transparent 70%);
-}
-body.theme3::before{
-  background:radial-gradient(circle at 50% 50%,#c29bff, #492477, transparent 70%);
-}
-body.theme4::before{
-  background:radial-gradient(circle at 50% 50%,#65e0ad, #154a37, transparent 70%);
-}
-body.theme5::before{
-  background:radial-gradient(circle at 50% 50%,#ffc66e, #74391f, transparent 70%);
-}
-body.theme6::before{
-  background:radial-gradient(circle at 50% 50%,#ff718f, #711a38, transparent 70%);
-}
-body.themeFinal::before{
-  background:radial-gradient(circle at 50% 50%,#ff9acb, #752b8e, transparent 70%);
-}
-body.themeEnd::before{
-  background:radial-gradient(circle at 50% 50%,#a9a1ff, #241e55, transparent 70%);
+@keyframes stars{
+  from{transform:translateY(0)}
+  to{transform:translateY(-80px)}
 }
 
-.stars{
+.vignette{
   position:fixed;
   inset:0;
   pointer-events:none;
   z-index:-1;
-  background-image:
-    radial-gradient(white 1px,transparent 1px),
-    radial-gradient(#ffffff88 1px,transparent 1px);
-  background-size:70px 70px,110px 110px;
-  background-position:0 0,35px 40px;
-  animation:twinkle 5s infinite alternate;
+  box-shadow:inset 0 0 140px 35px rgba(0,0,0,.65);
 }
 
-@keyframes twinkle{
-  from{opacity:.3;}
-  to{opacity:1;}
+.topbar{
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  z-index:10;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:15px 20px;
+  background:linear-gradient(#090710aa,transparent);
 }
+
+.brand{
+  font-size:13px;
+  letter-spacing:3px;
+  color:#fff;
+  opacity:.85;
+}
+
+.music-btn{
+  padding:9px 15px;
+  border:1px solid #ffffff55;
+  border-radius:25px;
+  background:#ffffff12;
+  color:white;
+  font-size:13px;
+  cursor:pointer;
+}
+
+/* Pages */
 
 .page{
   display:none;
   min-height:100vh;
-  padding:25px 18px;
+  padding:95px 18px 35px;
   align-items:center;
   justify-content:center;
 }
 
 .page.active{
   display:flex;
+  animation:pageIn 1s ease;
 }
 
-.card{
+@keyframes pageIn{
+  from{opacity:0;transform:translateY(14px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.scene{
   width:100%;
-  max-width:650px;
-  padding:35px 24px;
+  max-width:720px;
+  position:relative;
   text-align:center;
-  background:rgba(255,255,255,.09);
-  border:1px solid rgba(255,255,255,.2);
-  border-radius:28px;
+  padding:45px 28px;
+  border:1px solid #ffffff35;
+  background:
+    linear-gradient(145deg,#ffffff19,#ffffff05),
+    rgba(13,8,24,.58);
+  border-radius:5px;
+  box-shadow:
+    0 25px 80px #0008,
+    inset 0 0 40px #ffffff08,
+    0 0 35px var(--glow);
   backdrop-filter:blur(15px);
-  box-shadow:0 0 35px rgba(255,255,255,.08);
-  animation:appear 1s ease;
 }
 
-@keyframes appear{
-  from{opacity:0;transform:translateY(20px);}
-  to{opacity:1;transform:translateY(0);}
-}
-
-h1{
-  font-size:clamp(30px,7vw,48px);
-  margin-bottom:18px;
-}
-
-h2{
-  font-size:clamp(25px,5vw,35px);
-}
-
-p{
-  line-height:1.8;
-  font-size:17px;
-}
-
-.small{
-  font-size:14px;
+.scene::before,
+.scene::after{
+  content:"✦";
+  position:absolute;
+  color:var(--accent);
+  font-size:23px;
   opacity:.85;
 }
 
+.scene::before{top:13px;left:17px}
+.scene::after{bottom:13px;right:17px}
+
+.inner-frame{
+  border:1px solid #ffffff28;
+  padding:28px 18px;
+}
+
+.eyebrow{
+  font-size:11px;
+  letter-spacing:5px;
+  text-transform:uppercase;
+  color:var(--accent);
+  margin-bottom:20px;
+}
+
+h1{
+  font-size:clamp(34px,7vw,59px);
+  line-height:1.1;
+  margin:15px 0;
+  font-weight:normal;
+  text-shadow:0 0 25px var(--glow);
+}
+
+h2{
+  font-size:clamp(24px,5vw,36px);
+  font-weight:normal;
+  margin:18px 0;
+}
+
+p{
+  font-size:17px;
+  line-height:1.85;
+  color:#f5eaf4;
+}
+
+.subtitle{
+  font-size:13px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:#ffffffa8;
+}
+
+.divider{
+  width:90px;
+  height:1px;
+  margin:24px auto;
+  background:var(--accent);
+  box-shadow:0 0 12px var(--accent);
+}
+
+.decor{
+  font-size:29px;
+  letter-spacing:12px;
+  margin:20px 0;
+  filter:drop-shadow(0 0 12px var(--glow));
+}
+
 button{
-  border:none;
-  padding:14px 24px;
+  border:1px solid var(--accent);
+  color:white;
+  background:linear-gradient(135deg,#ffffff25,#ffffff08);
+  padding:14px 26px;
   margin:12px 5px;
-  border-radius:30px;
-  color:#30162c;
-  background:#ffd4e8;
-  font-size:16px;
-  font-weight:bold;
+  border-radius:3px;
+  font-family:inherit;
+  font-size:15px;
+  letter-spacing:1px;
   cursor:pointer;
-  transition:.3s;
+  transition:.35s;
+  box-shadow:0 0 15px #0002;
 }
 
 button:hover{
-  transform:scale(1.05);
-  box-shadow:0 0 20px rgba(255,255,255,.5);
+  background:var(--accent);
+  color:#241326;
+  box-shadow:0 0 25px var(--glow);
+  transform:translateY(-3px);
 }
 
 input{
   display:block;
   width:100%;
-  max-width:350px;
-  padding:14px;
-  margin:20px auto;
-  border:1px solid rgba(255,255,255,.5);
-  border-radius:25px;
-  text-align:center;
-  outline:none;
-  background:rgba(255,255,255,.15);
+  max-width:340px;
+  margin:25px auto 12px;
+  padding:15px;
   color:white;
-  font-size:17px;
+  background:#ffffff10;
+  border:1px solid #ffffff55;
+  border-radius:3px;
+  text-align:center;
+  font-size:16px;
+  outline:none;
+  letter-spacing:2px;
 }
 
-input::placeholder{
-  color:#ffffffb0;
+input:focus{
+  border-color:var(--accent);
+  box-shadow:0 0 15px var(--glow);
 }
+
+input::placeholder{color:#ffffff99}
 
 .message{
-  color:#ffd6e9;
-  font-weight:bold;
   min-height:25px;
+  color:var(--accent);
+  font-size:14px;
 }
+
+.hint{
+  color:#ffffff9c;
+  font-size:13px;
+  font-style:italic;
+}
+
+.progress{
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  margin:25px 0 5px;
+}
+
+.progress span{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#ffffff40;
+}
+
+.progress span.done{
+  background:var(--accent);
+  box-shadow:0 0 10px var(--accent);
+}
+
+/* Home hero */
+
+.hero-door{
+  position:relative;
+  width:150px;
+  height:190px;
+  margin:25px auto;
+  border:2px solid var(--accent);
+  border-radius:75px 75px 3px 3px;
+  background:linear-gradient(145deg,#ffffff20,#130c20);
+  box-shadow:0 0 40px var(--glow),inset 0 0 30px #ffffff12;
+}
+
+.hero-door::before{
+  content:"";
+  position:absolute;
+  inset:12px;
+  border:1px solid #ffffff55;
+  border-radius:65px 65px 2px 2px;
+}
+
+.hero-door::after{
+  content:"✦";
+  position:absolute;
+  top:44%;
+  left:48%;
+  font-size:26px;
+  color:var(--accent);
+  text-shadow:0 0 20px var(--accent);
+}
+
+/* Photo gallery */
 
 .photos{
   display:flex;
   flex-wrap:wrap;
-  gap:12px;
   justify-content:center;
+  align-items:center;
+  gap:15px;
   margin:25px 0;
 }
 
 .photos img{
-  width:min(100%,230px);
-  height:280px;
+  width:min(100%,190px);
+  height:245px;
   object-fit:cover;
-  border-radius:18px;
-  border:2px solid rgba(255,255,255,.3);
-  box-shadow:0 0 18px rgba(255,255,255,.15);
+  padding:7px;
+  background:#fff;
+  border:1px solid #ffffff;
+  box-shadow:0 12px 30px #0008;
+  transition:.4s;
 }
 
-.heart{
-  position:fixed;
-  bottom:-50px;
-  pointer-events:none;
-  z-index:0;
-  animation:floatup 10s linear forwards;
+.photos img:nth-child(1){transform:rotate(-4deg)}
+.photos img:nth-child(2){transform:translateY(-8px)}
+.photos img:nth-child(3){transform:rotate(4deg)}
+
+.photos img:hover{
+  transform:scale(1.05) rotate(0);
 }
 
-@keyframes floatup{
-  0%{transform:translateY(0) rotate(0deg);opacity:0;}
-  10%{opacity:.7;}
-  90%{opacity:.7;}
-  100%{transform:translateY(-110vh) rotate(30deg);opacity:0;}
-}
-
-.footer{
-  margin-top:25px;
-  font-size:13px;
-  opacity:.7;
-}
-
-/* MAGICAL DOOR TRANSITION */
+/* Opening door */
 
 .door-transition{
+  display:none;
   position:fixed;
   inset:0;
   z-index:9999;
-  display:none;
+  background:#0c0715;
   perspective:1200px;
-  background:#10091b;
   overflow:hidden;
 }
 
-.door-transition.show{
-  display:block;
-}
+.door-transition.show{display:block}
 
 .magic-light{
   position:absolute;
   inset:0;
-  background:radial-gradient(
-    circle,
-    rgba(255,245,200,1) 0%,
-    rgba(255,190,230,.7) 25%,
-    transparent 65%
-  );
-  opacity:0;
+  background:radial-gradient(circle,#fff7d6 0%,#f8a9dc88 30%,transparent 65%);
   transform:scale(.3);
-  transition:opacity .7s,transform .7s;
+  opacity:0;
+  transition:1s;
 }
 
-.door-left,
-.door-right{
+.door-left,.door-right{
   position:absolute;
   top:0;
-  width:50%;
   height:100%;
-  background:linear-gradient(
-    135deg,
-    #5a214a,
-    #24132e,
-    #6b3155
-  );
-  border:2px solid rgba(255,255,255,.25);
-  box-shadow:0 0 30px rgba(255,255,255,.1);
-  transition:transform 1.3s cubic-bezier(.7,0,.2,1);
+  width:50%;
+  background:
+    repeating-linear-gradient(90deg,transparent 0 35px,#ffffff08 36px 38px),
+    linear-gradient(135deg,#572b53,#171022,#71405f);
+  border:3px solid #c99bba;
+  box-shadow:inset 0 0 40px #0009;
+  transition:transform 1.5s cubic-bezier(.7,0,.2,1);
 }
 
 .door-left{
@@ -294,53 +409,79 @@ input::placeholder{
   transform-origin:right center;
 }
 
-.door-left::after,
-.door-right::after{
+.door-left::after,.door-right::after{
   content:"";
   position:absolute;
-  inset:8%;
-  border:2px solid rgba(255,255,255,.35);
-  border-radius:15px;
+  inset:7%;
+  border:2px solid #d7b6cb77;
+  border-radius:80px 80px 3px 3px;
 }
 
 .door-center{
   position:absolute;
-  z-index:3;
   top:50%;
   left:50%;
   transform:translate(-50%,-50%);
-  color:white;
-  text-align:center;
+  z-index:3;
   width:100%;
-  padding:20px;
+  text-align:center;
   font-size:clamp(24px,6vw,42px);
-  text-shadow:0 0 20px pink;
+  color:#fff;
+  text-shadow:0 0 25px #fff;
+  transition:.5s;
 }
 
-.door-transition.open .door-left{
-  transform:rotateY(-105deg);
-}
+.door-transition.open .door-left{transform:rotateY(-105deg)}
+.door-transition.open .door-right{transform:rotateY(105deg)}
+.door-transition.open .magic-light{opacity:1;transform:scale(1.5)}
+.door-transition.open .door-center{opacity:0}
 
-.door-transition.open .door-right{
-  transform:rotateY(105deg);
-}
+/* Floating cinematic dust */
 
-.door-transition.open .magic-light{
-  opacity:1;
-  transform:scale(1.5);
-}
-
-.door-transition.open .door-center{
+.dust{
+  position:fixed;
+  bottom:-30px;
+  z-index:0;
+  pointer-events:none;
+  color:var(--accent);
   opacity:0;
-  transition:opacity .5s;
+  animation:rise 11s linear forwards;
+  text-shadow:0 0 12px currentColor;
 }
 
+@keyframes rise{
+  10%{opacity:.55}
+  90%{opacity:.4}
+  100%{transform:translateY(-110vh) translateX(30px);opacity:0}
+}
+
+.footer{
+  margin-top:25px;
+  font-size:12px;
+  letter-spacing:2px;
+  color:#ffffff80;
+}
+
+@media(max-width:480px){
+  .scene{padding:25px 14px}
+  .inner-frame{padding:22px 10px}
+  .photos img{width:42%;height:190px}
+  .page{padding:85px 12px 25px}
+}
 </style>
 </head>
 
 <body class="theme1">
 
-<div class="stars"></div>
+<div class="sky"></div>
+<div class="vignette"></div>
+
+<header class="topbar">
+  <div class="brand">✦ THE 6 DOORS OF US</div>
+  <button class="music-btn" onclick="toggleMusic()" id="musicButton">
+    ♫ PLAY MUSIC
+  </button>
+</header>
 
 <audio id="music" loop>
   <source src="smusic.mp3" type="audio/mpeg">
@@ -349,24 +490,47 @@ input::placeholder{
 <!-- HOME -->
 
 <section class="page active" id="home">
-<div class="card">
-<h1>✨ The 6 Doors of Us ✨</h1>
-<p>A little universe made just for you.</p>
-<p>Six doors. Six secrets. One beautiful story.</p>
+<div class="scene">
+<div class="inner-frame">
 
-<button onclick="start()">Begin the Journey ♡</button>
-<button onclick="toggleMusic()">♫ Play Music</button>
+<div class="eyebrow">A story written in little moments</div>
 
-<div class="footer">A little surprise made with love.</div>
+<h1>The 6 Doors<br>of Us</h1>
+
+<div class="divider"></div>
+
+<div class="hero-door"></div>
+
+<p>
+Six doors. Six secrets.<br>
+One beautiful story waiting to unfold.
+</p>
+
+<div class="decor">♡ ✦ ♡</div>
+
+<button onclick="start()">ENTER OUR WORLD ✨</button>
+
+<p class="subtitle">A little universe made just for you</p>
+
+</div>
+<div class="footer">MADE WITH LOVE ♡</div>
 </div>
 </section>
 
 <!-- DOOR 1 -->
 
 <section class="page" id="door1">
-<div class="card">
-<h1>🌸 Door One</h1>
+<div class="scene">
+<div class="inner-frame">
+
+<div class="eyebrow">Chapter 01 · Rose Memories</div>
+
+<div class="decor">🌹 ✦ 🌸</div>
+
+<h1>Door One</h1>
 <h2>Our First Little Secret</h2>
+
+<div class="divider"></div>
 
 <p>
 Some memories never leave us.<br>
@@ -374,22 +538,34 @@ They quietly stay in our hearts.<br><br>
 What is the word for a memory we keep forever?
 </p>
 
-<p class="small">Hint: A memory of the past.</p>
+<p class="hint">Hint: A memory of the past.</p>
 
-<input id="pass1" placeholder="Enter the password">
+<input id="pass1" placeholder="ENTER PASSWORD">
 
-<button onclick="unlock(1)">Unlock Door 1 ♡</button>
+<button onclick="unlock(1)">UNLOCK THE DOOR ♡</button>
 
 <p class="message" id="msg1"></p>
+
+</div>
+<div class="progress"><span class="done"></span><span></span><span></span><span></span><span></span><span></span></div>
+<div class="footer">ONE MEMORY · ONE STORY</div>
 </div>
 </section>
 
 <!-- DOOR 2 -->
 
 <section class="page" id="door2">
-<div class="card">
-<h1>🌙 Door Two</h1>
+<div class="scene">
+<div class="inner-frame">
+
+<div class="eyebrow">Chapter 02 · Midnight Mystery</div>
+
+<div class="decor">🌙 ✦ ⭐</div>
+
+<h1>Door Two</h1>
 <h2>The Moon's Secret</h2>
+
+<div class="divider"></div>
 
 <p>
 I shine in the night but make no light.<br>
@@ -397,22 +573,34 @@ I follow the stars and change my shape.<br>
 What am I?
 </p>
 
-<p class="small">Hint: Earth's natural satellite.</p>
+<p class="hint">Hint: Earth's natural satellite.</p>
 
-<input id="pass2" placeholder="Enter the password">
+<input id="pass2" placeholder="ENTER PASSWORD">
 
-<button onclick="unlock(2)">Unlock Door 2 ♡</button>
+<button onclick="unlock(2)">UNLOCK THE DOOR ♡</button>
 
 <p class="message" id="msg2"></p>
+
+</div>
+<div class="progress"><span class="done"></span><span class="done"></span><span></span><span></span><span></span><span></span></div>
+<div class="footer">A SECRET WRITTEN IN THE STARS</div>
 </div>
 </section>
 
 <!-- DOOR 3 -->
 
 <section class="page" id="door3">
-<div class="card">
-<h1>💜 Door Three</h1>
+<div class="scene">
+<div class="inner-frame">
+
+<div class="eyebrow">Chapter 03 · Lavender Dreams</div>
+
+<div class="decor">💜 ✦ 🦋</div>
+
+<h1>Door Three</h1>
 <h2>A Word Without an End</h2>
+
+<div class="divider"></div>
 
 <p>
 Four letters, yet a feeling so big.<br>
@@ -420,22 +608,34 @@ It makes ordinary days beautiful<br>
 and simple moments unforgettable.
 </p>
 
-<p class="small">Hint: The most beautiful feeling.</p>
+<p class="hint">Hint: The most beautiful feeling.</p>
 
-<input id="pass3" placeholder="Enter the password">
+<input id="pass3" placeholder="ENTER PASSWORD">
 
-<button onclick="unlock(3)">Unlock Door 3 ♡</button>
+<button onclick="unlock(3)">UNLOCK THE DOOR ♡</button>
 
 <p class="message" id="msg3"></p>
+
+</div>
+<div class="progress"><span class="done"></span><span class="done"></span><span class="done"></span><span></span><span></span><span></span></div>
+<div class="footer">SOME FEELINGS NEED NO WORDS</div>
 </div>
 </section>
 
 <!-- DOOR 4 -->
 
 <section class="page" id="door4">
-<div class="card">
-<h1>🍀 Door Four</h1>
+<div class="scene">
+<div class="inner-frame">
+
+<div class="eyebrow">Chapter 04 · Emerald Secrets</div>
+
+<div class="decor">🍀 ✦ 🌿</div>
+
+<h1>Door Four</h1>
 <h2>The Mystery of Time</h2>
+
+<div class="divider"></div>
 
 <p>
 It has hands but cannot clap.<br>
@@ -444,22 +644,34 @@ but never speaks.<br>
 What is it?
 </p>
 
-<p class="small">Hint: It helps you know the time.</p>
+<p class="hint">Hint: It helps you know the time.</p>
 
-<input id="pass4" placeholder="Enter the password">
+<input id="pass4" placeholder="ENTER PASSWORD">
 
-<button onclick="unlock(4)">Unlock Door 4 ♡</button>
+<button onclick="unlock(4)">UNLOCK THE DOOR ♡</button>
 
 <p class="message" id="msg4"></p>
+
+</div>
+<div class="progress"><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span></span><span></span></div>
+<div class="footer">TIME PASSES · MEMORIES STAY</div>
 </div>
 </section>
 
 <!-- DOOR 5 -->
 
 <section class="page" id="door5">
-<div class="card">
-<h1>🌅 Door Five</h1>
+<div class="scene">
+<div class="inner-frame">
+
+<div class="eyebrow">Chapter 05 · Golden Memories</div>
+
+<div class="decor">📸 ✦ 🌅</div>
+
+<h1>Door Five</h1>
 <h2>Our Little Gallery</h2>
+
+<div class="divider"></div>
 
 <p>
 Some moments deserve to be kept forever.<br>
@@ -477,22 +689,34 @@ What captures a moment<br>
 and keeps it forever?
 </p>
 
-<p class="small">Hint: A picture.</p>
+<p class="hint">Hint: A picture.</p>
 
-<input id="pass5" placeholder="Enter the password">
+<input id="pass5" placeholder="ENTER PASSWORD">
 
-<button onclick="unlock(5)">Unlock Door 5 ♡</button>
+<button onclick="unlock(5)">UNLOCK THE DOOR ♡</button>
 
 <p class="message" id="msg5"></p>
+
+</div>
+<div class="progress"><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span></span></div>
+<div class="footer">EVERY PICTURE HAS A STORY</div>
 </div>
 </section>
 
 <!-- DOOR 6 -->
 
 <section class="page" id="door6">
-<div class="card">
-<h1>❤️ Door Six</h1>
+<div class="scene">
+<div class="inner-frame">
+
+<div class="eyebrow">Chapter 06 · The Final Chapter</div>
+
+<div class="decor">❤️ ✦ 🌹</div>
+
+<h1>Door Six</h1>
 <h2>The Last Little Secret</h2>
+
+<div class="divider"></div>
 
 <p>
 Three letters.<br>
@@ -500,21 +724,33 @@ A feeling of happiness.<br>
 Something I wish for you every day.
 </p>
 
-<p class="small">Hint: A feeling of happiness.</p>
+<p class="hint">Hint: A feeling of happiness.</p>
 
-<input id="pass6" placeholder="Enter the password">
+<input id="pass6" placeholder="ENTER PASSWORD">
 
-<button onclick="unlock(6)">Unlock the Last Door ♡</button>
+<button onclick="unlock(6)">OPEN THE FINAL DOOR ♡</button>
 
 <p class="message" id="msg6"></p>
+
+</div>
+<div class="progress"><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span></div>
+<div class="footer">THE LAST SECRET AWAITS</div>
 </div>
 </section>
 
 <!-- FINAL SURPRISE -->
 
 <section class="page" id="final">
-<div class="card">
-<h1>💖 You Found Them All 💖</h1>
+<div class="scene">
+<div class="inner-frame">
+
+<div class="eyebrow">Our story · The final reveal</div>
+
+<div class="decor">💖 ✦ 🌹</div>
+
+<h1>You Found<br>All Six Doors</h1>
+
+<div class="divider"></div>
 
 <h2>The Final Surprise</h2>
 
@@ -534,17 +770,33 @@ This was a little journey made with love.<br>
 And I hope it made you smile.
 </p>
 
-<p>✨ End of the journey. Or maybe just the beginning of another beautiful story. ✨</p>
+<div class="decor">♡ ✨ ♡</div>
 
-<button onclick="endJourney()">End the Journey ✨</button>
+<p>
+End of the journey.<br>
+Or maybe just the beginning of another beautiful story.
+</p>
+
+<button onclick="endJourney()">END THE JOURNEY ✨</button>
+
+</div>
+<div class="footer">WITH LOVE · ALWAYS</div>
 </div>
 </section>
 
 <!-- ENDING -->
 
 <section class="page" id="ending">
-<div class="card">
-<h1>🌌 Journey Completed 🌌</h1>
+<div class="scene">
+<div class="inner-frame">
+
+<div class="eyebrow">Until our next story</div>
+
+<div class="decor">🌌 ✦ 💫</div>
+
+<h1>Journey<br>Completed</h1>
+
+<div class="divider"></div>
 
 <h2>Every Door Has an End</h2>
 
@@ -555,13 +807,27 @@ The memories will keep their magic.<br><br>
 Goodnight, and keep smiling. ♡
 </p>
 
-<p>✨ The End ✨</p>
+<div class="decor">♡</div>
+
+<p class="subtitle">THE END</p>
+
+</div>
+<div class="footer">SOME STORIES LAST FOREVER</div>
 </div>
 </section>
 
+<!-- ANIMATED DOOR OVERLAY -->
+
+<div class="door-transition" id="doorTransition">
+  <div class="magic-light"></div>
+  <div class="door-left"></div>
+  <div class="door-right"></div>
+  <div class="door-center">✦ A New Chapter Awaits ✦</div>
+</div>
+
 <script>
 
-const passwords = {
+const passwords={
   1:"MEMORY",
   2:"MOON",
   3:"LOVE",
@@ -570,7 +836,7 @@ const passwords = {
   6:"JOY"
 };
 
-const themes = {
+const themes={
   home:"theme1",
   door1:"theme1",
   door2:"theme2",
@@ -583,34 +849,43 @@ const themes = {
 };
 
 function showPage(id){
+
   document.querySelectorAll(".page").forEach(page=>{
     page.classList.remove("active");
   });
 
   document.getElementById(id).classList.add("active");
 
-  document.body.className = themes[id] || "theme1";
+  document.body.className=themes[id] || "theme1";
 
   window.scrollTo(0,0);
 }
 
 function start(){
+
   showPage("door1");
 
   const music=document.getElementById("music");
 
-  music.play().catch(()=>{
-    // Browser may require manual playback.
+  music.play().then(()=>{
+    document.getElementById("musicButton").textContent="♫ PAUSE MUSIC";
+  }).catch(()=>{
+    document.getElementById("musicButton").textContent="♫ PLAY MUSIC";
   });
 }
 
 function toggleMusic(){
+
   const music=document.getElementById("music");
+  const btn=document.getElementById("musicButton");
 
   if(music.paused){
-    music.play().catch(()=>{});
+    music.play().then(()=>{
+      btn.textContent="♫ PAUSE MUSIC";
+    }).catch(()=>{});
   }else{
     music.pause();
+    btn.textContent="♫ PLAY MUSIC";
   }
 }
 
@@ -626,13 +901,13 @@ function magicalTransition(nextPage){
   },100);
 
   setTimeout(()=>{
-
     showPage(nextPage);
+  },950);
 
+  setTimeout(()=>{
     overlay.classList.remove("open");
     overlay.classList.remove("show");
-
-  },1500);
+  },1700);
 }
 
 function unlock(number){
@@ -644,86 +919,30 @@ function unlock(number){
 
   if(entered===passwords[number]){
 
-    message.textContent="Correct! ✨ Opening the next door...";
+    message.textContent="Correct! ✨ Your next chapter awaits...";
+
+    input.disabled=true;
 
     setTimeout(()=>{
 
-      
-if(number===6){
-  magicalTransition("final");
-}else{
-  magicalTransition("door"+(number+1));
-}
+      const nextPage=number===6
+        ?"final"
+        :"door"+(number+1);
 
+      magicalTransition(nextPage);
 
-    },800);
+    },500);
 
   }else{
 
     message.textContent="Not quite! Try again, you can do it ♡";
     input.value="";
+    input.focus();
   }
 }
 
 function endJourney(){
+
   document.getElementById("music").pause();
-  showPage("ending");
-}
 
-document.querySelectorAll("input").forEach(input=>{
-  input.addEventListener("keydown",function(e){
-    if(e.key==="Enter"){
-      const id=this.id;
-      const number=parseInt(id.replace("pass",""));
-      unlock(number);
-    }
-  });
-});
-
-// Floating cute elements
-
-const floatingItems=[
-  "💗","💕","✨","🎁","🧸","🍫","🍓","💝","🌸"
-];
-
-function createFloating(){
-  const item=document.createElement("div");
-
-  item.className="heart";
-  item.textContent=floatingItems[
-    Math.floor(Math.random()*floatingItems.length)
-  ];
-
-  item.style.left=Math.random()*100+"vw";
-  item.style.fontSize=(18+Math.random()*24)+"px";
-  item.style.animationDuration=(7+Math.random()*6)+"s";
-
-  document.body.appendChild(item);
-
-  setTimeout(()=>{
-    item.remove();
-  },13000);
-}
-
-setInterval(createFloating,900);
-
-</script>
-
-<!-- MAGICAL OPENING DOOR -->
-
-<div class="door-transition" id="doorTransition">
-
-  <div class="magic-light"></div>
-
-  <div class="door-left"></div>
-
-  <div class="door-right"></div>
-
-  <div class="door-center">
-    ✨ A New Chapter Awaits ✨
-  </div>
-
-</div>
-
-</body>
-</html>
+  document.getElementById("music
