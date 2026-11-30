@@ -648,11 +648,13 @@ function unlock(number){
 
     setTimeout(()=>{
 
-      if(number===6){
-        showPage("final");
-      }else{
-        showPage("door"+(number+1));
-      }
+      
+if(number===6){
+  magicalTransition("final");
+}else{
+  magicalTransition("door"+(number+1));
+}
+
 
     },800);
 
