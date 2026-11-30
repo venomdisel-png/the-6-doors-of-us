@@ -5,426 +5,362 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The 6 Doors of Us</title>
-
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Cormorant+Garamond:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap');
 
-*{box-sizing:border-box}
-
+*{box-sizing:border-box;margin:0;padding:0}
 body{
-  margin:0;
-  min-height:100vh;
-  color:#f8f3f8;
+  background:#090910;color:#fff;
   font-family:'DM Sans',sans-serif;
-  background:#08080d;
-  transition:background 1s;
+  min-height:100vh;overflow-x:hidden;
 }
-
-body.opening{background:radial-gradient(ellipse at 50% 40%,#27152c,#101019 45%,#050507)}
-body.moon{background:radial-gradient(ellipse at 50% 20%,#192a45,#10121d 45%,#050609)}
-body.letterbg{background:radial-gradient(ellipse at 50% 30%,#4a202b,#21121b 55%,#080609)}
-body.gallerybg{background:radial-gradient(ellipse at 50% 30%,#34402d,#171c18 55%,#070908)}
-body.challengebg{background:radial-gradient(ellipse at 50% 30%,#44301d,#201710 55%,#080604)}
-
-.stars{
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  background-image:
-    radial-gradient(1px 1px at 20% 30%,white,transparent),
-    radial-gradient(1px 1px at 70% 20%,white,transparent),
-    radial-gradient(2px 2px at 80% 75%,#d6a8ff,transparent),
-    radial-gradient(1px 1px at 35% 80%,white,transparent),
-    radial-gradient(1px 1px at 55% 55%,white,transparent),
-    radial-gradient(1px 1px at 90% 40%,white,transparent);
-  animation:twinkle 5s infinite alternate;
+.screen{
+  min-height:100vh;display:none;align-items:center;
+  justify-content:center;padding:28px 18px;
+  position:relative;overflow:hidden;
 }
-
-@keyframes twinkle{from{opacity:.2}to{opacity:.9}}
-
-.container{
-  min-height:100vh;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  padding:25px;
-  text-align:center;
-  position:relative;
+.screen.active{display:flex}
+.screen:before{
+  content:"";position:absolute;width:350px;height:350px;
+  border-radius:50%;filter:blur(100px);opacity:.18;
+  top:-100px;left:-100px;pointer-events:none;
 }
-
-.content{
-  width:100%;
-  max-width:650px;
-  animation:appear 1.1s ease;
-}
-
-@keyframes appear{
-  from{opacity:0;transform:translateY(15px)}
-  to{opacity:1;transform:translateY(0)}
-}
-
-.small{
-  text-transform:uppercase;
-  letter-spacing:4px;
-  color:#c0b0cb;
-  font-size:10px;
-}
-
-h1{
-  font-family:'Cormorant Garamond',serif;
-  font-size:clamp(45px,10vw,78px);
-  line-height:1.05;
-  font-weight:400;
-  margin:25px 0;
-  background:linear-gradient(120deg,#fff,#d7b9e8,#e6b8ce);
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-}
-
-p{
-  color:#d0c7d4;
-  font-size:14px;
-  line-height:2;
-  font-weight:300;
-}
-
-.line{
-  width:55px;
-  height:1px;
-  background:#bc91d0;
-  margin:25px auto;
-}
-
-button{
-  background:transparent;
-  color:white;
-  border:1px solid rgba(215,185,232,.45);
-  padding:15px 28px;
-  border-radius:50px;
-  margin-top:20px;
-  font-size:11px;
-  letter-spacing:2px;
-  cursor:pointer;
-  transition:.3s;
-}
-
-button:hover{
-  background:rgba(215,185,232,.1);
-  box-shadow:0 0 25px rgba(186,132,220,.2);
-  transform:translateY(-2px);
-}
-
-input{
-  display:block;
-  width:100%;
-  max-width:400px;
-  margin:18px auto 0;
-  background:rgba(255,255,255,.05);
-  border:1px solid rgba(215,185,232,.35);
-  border-radius:30px;
-  padding:15px;
-  color:white;
-  text-align:center;
-  outline:none;
-}
-
-input:focus{border-color:#dfb5ed}
-
-.hidden{display:none!important}
-
-.letter{
-  border:1px solid rgba(230,190,200,.25);
-  padding:25px;
-  border-radius:18px;
-  background:rgba(255,255,255,.04);
-  text-align:left;
-}
-
-.gallery{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:12px;
-  margin:25px 0;
-}
-
-.photo{
-  min-height:160px;
-  border-radius:15px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  flex-direction:column;
-  border:1px solid rgba(255,255,255,.15);
-  color:white;
-  font-size:12px;
-  letter-spacing:1px;
-  padding:10px;
-  background:
-    linear-gradient(145deg,rgba(255,255,255,.12),transparent),
-    linear-gradient(145deg,#293c40,#171b24);
-}
-
-.photo:nth-child(2){
-  background:
-    linear-gradient(145deg,rgba(255,255,255,.1),transparent),
-    linear-gradient(145deg,#543a50,#1d1c2c);
-}
-
-.photo:nth-child(3){
-  background:
-    linear-gradient(145deg,rgba(255,255,255,.1),transparent),
-    linear-gradient(145deg,#62513a,#262018);
-}
-
-.photo span{font-size:30px;margin-bottom:10px}
-
-.challenge{
+.panel{
+  width:min(100%,680px);position:relative;z-index:1;
+  background:rgba(255,255,255,.045);
   border:1px solid rgba(255,255,255,.12);
-  border-radius:18px;
-  padding:20px;
-  margin:16px 0;
-  background:rgba(255,255,255,.025);
+  border-radius:24px;padding:38px 24px;
+  backdrop-filter:blur(14px);
+  box-shadow:0 25px 90px rgba(0,0,0,.25);
 }
-
-.challenge p{margin:5px 0}
-
-.feedback{
-  min-height:24px;
-  color:#e5b6d6;
-  font-size:13px;
+h1,h2{
+  font-family:'Playfair Display',serif;font-weight:400;
+  line-height:1.25;
 }
-
+h1{font-size:clamp(36px,8vw,60px)}
+h2{font-size:clamp(29px,6vw,44px)}
+p{line-height:1.8;color:#d1d1df}
+.eyebrow{
+  letter-spacing:4px;text-transform:uppercase;font-size:11px;
+  color:#b6a5e8;margin-bottom:20px;
+}
+.sub{margin:20px 0 26px}
+button{
+  border:0;border-radius:30px;padding:14px 24px;
+  font-family:inherit;font-size:14px;font-weight:600;
+  color:#111;background:#fff;cursor:pointer;
+  transition:.25s; margin-top:12px;
+}
+button:hover{transform:translateY(-2px);opacity:.92}
+button.secondary{
+  color:white;background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.2);
+}
+input{
+  display:block;width:100%;padding:15px 17px;
+  margin-top:14px;border-radius:12px;
+  border:1px solid rgba(255,255,255,.18);
+  background:rgba(0,0,0,.3);color:white;
+  font-size:16px;outline:none;
+}
+input:focus{border-color:#c3a7ff}
+.note{font-size:13px;color:#aaa9bd;margin-top:16px}
+.msg{margin-top:18px;min-height:24px;color:#f7b6d2}
+.door{width:100%;display:none}
+.door.active{display:block}
+.progress{font-size:12px;color:#aaa;margin-bottom:25px}
+.divider{height:1px;background:rgba(255,255,255,.12);margin:25px 0}
+.letter{
+  white-space:pre-line;line-height:2;color:#f1ddec;
+  font-family:'Playfair Display',serif;font-size:19px;
+}
+.gallery{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:12px;margin:22px 0;
+}
+.photo{
+  min-height:145px;border-radius:15px;
+  border:1px solid rgba(255,255,255,.15);
+  background:linear-gradient(135deg,#223343,#455269,#8d6178);
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:10px;overflow:hidden;
+  color:white;font-size:13px;
+}
+.photo img{width:100%;height:100%;object-fit:cover}
+.challenge{margin-top:24px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12)}
+.challenge p{margin-bottom:5px}
+.vault{
+  letter-spacing:12px;font-size:30px;
+  font-family:'Playfair Display',serif;color:#f7d58b;
+}
+.finalText{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(19px,4vw,25px);
+  line-height:2;color:#ffe4ec;white-space:pre-line;
+}
+.stars{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:
+   radial-gradient(1px 1px at 15% 20%,white 50%,transparent),
+   radial-gradient(2px 2px at 70% 30%,white 50%,transparent),
+   radial-gradient(1px 1px at 40% 75%,white 50%,transparent),
+   radial-gradient(2px 2px at 88% 80%,white 50%,transparent),
+   radial-gradient(1px 1px at 55% 50%,white 50%,transparent),
+   radial-gradient(1px 1px at 25% 90%,white 50%,transparent);
+  opacity:.6;
+}
+#s0{background:radial-gradient(ellipse at bottom,#302050,#0b0b18 70%)}
+#s0:before{background:#8457d9}
+#s1{background:radial-gradient(ellipse at top,#152d54,#080c19 75%)}
+#s1:before{background:#326bc8}
+#s2{background:radial-gradient(ellipse at bottom,#48202e,#120b14 75%)}
+#s2:before{background:#c34d84}
+#s3{background:radial-gradient(ellipse at top,#174338,#071410 75%)}
+#s3:before{background:#42ba8c}
+#s4{background:radial-gradient(ellipse at bottom,#48351b,#120e08 75%)}
+#s4:before{background:#db9c3a}
+#s5{background:radial-gradient(ellipse at top,#482039,#100710 75%)}
+#s5:before{background:#d84883}
+#s6{background:radial-gradient(ellipse at bottom,#45203b,#0c0915 75%)}
+#s6:before{background:#ad48a2}
 @media(max-width:480px){
-  .gallery{gap:8px}
-  .photo{min-height:125px;font-size:10px}
-  .photo span{font-size:24px}
-  .letter{padding:18px}
+ .panel{padding:28px 20px;border-radius:20px}
+ .gallery{grid-template-columns:1fr}
+ .photo{min-height:220px}
 }
 </style>
 </head>
+<body>
 
-<body class="opening">
-
+<div class="screen active" id="s0">
 <div class="stars"></div>
-
-<div class="container">
-<div class="content">
-
-<!-- OPENING -->
-
-<section id="opening">
-<div class="small">A world made just for you</div>
+<div class="panel">
+<div class="eyebrow">A little universe made for you</div>
 <h1>The 6 Doors<br>of Us</h1>
-<div class="line"></div>
-<p>Six doors. A thousand memories.<br>And a little secret waiting to be discovered.</p>
-<button onclick="show('door1','opening')">ENTER OUR WORLD ✦</button>
-</section>
-
-<!-- DOOR 1 -->
-
-<section id="door1" class="hidden">
-<div class="small">Door 01 · The First Secret</div>
-<h1>A Little Mystery</h1>
-<div class="line"></div>
-<p>
-I am not a place, yet you find me in moments.<br>
-I cannot be held, yet I stay with you.<br>
-Sometimes a single song brings me back.<br><br>
-<em>What am I?</em>
-</p>
-<input id="answer1" placeholder="Enter your answer..." autocomplete="off">
-<button onclick="check1()">UNLOCK ✦</button>
-<p class="feedback" id="msg1"></p>
-</section>
-
-<section id="success1" class="hidden">
-<div class="small">Door 01 · Unlocked</div>
-<h1>You Found It.</h1>
-<div class="line"></div>
-<p>Some memories never really leave us.<br>They quietly become a part of who we are.</p>
-<button onclick="show('door2','moon')">OPEN DOOR TWO ✦</button>
-</section>
-
-<!-- DOOR 2 -->
-
-<section id="door2" class="hidden">
-<div class="small">Door 02 · Memory Lane</div>
-<h1>Look Up.</h1>
-<div class="line"></div>
-<p>
-I appear when the sky becomes dark.<br>
-I have no voice, but poets speak of me.<br>
-I change my shape, yet I remain the same.<br><br>
-<em>Who am I?</em>
-</p>
-<input id="answer2" placeholder="Enter your answer..." autocomplete="off">
-<button onclick="check2()">UNLOCK ✦</button>
-<p class="feedback" id="msg2"></p>
-</section>
-
-<section id="success2" class="hidden">
-<div class="small">Door 02 · Unlocked</div>
-<h1>A Quiet Thought.</h1>
-<div class="line"></div>
-<p>If I could save one moment from the universe,<br>
-I would save the ones that make us smile<br>
-without even knowing why.</p>
-<button onclick="show('door3','letterbg')">OPEN DOOR THREE ✦</button>
-</section>
-
-<!-- DOOR 3 -->
-
-<section id="door3" class="hidden">
-<div class="small">Door 03 · The Secret Letter</div>
-<h1>A Letter<br>For You.</h1>
-<div class="line"></div>
-<p>Before the letter opens,<br>one little key is needed.</p>
-<p><em>What do we call the feeling that makes the world softer?</em></p>
-<input id="answer3" placeholder="Enter the secret word..." autocomplete="off">
-<button onclick="check3()">OPEN LETTER ✦</button>
-<p class="feedback" id="msg3"></p>
-</section>
-
-<section id="letter" class="hidden">
-<div class="small">Door 03 · Unlocked</div>
-<h1>Dear You.</h1>
-<div class="line"></div>
-<div class="letter">
-<p>
-If this little journey has made you smile even once,<br>
-then it has already fulfilled its purpose.<br><br>
-Some people make ordinary days feel extraordinary.<br>
-Some memories become little treasures.<br><br>
-And sometimes, the most beautiful things<br>
-are the ones we never planned.<br><br>
-You are a story worth reading slowly.<br>
-Not just today, but again and again.<br><br>
-<em>With a little warmth, always. ♥</em>
-</p>
+<p class="sub">Six doors. Six little secrets.<br>And one journey that belongs to you.</p>
+<button onclick="go(1)">Begin the journey →</button>
 </div>
-<button onclick="show('door4','gallerybg')">OPEN DOOR FOUR ✦</button>
-</section>
+</div>
 
-<!-- DOOR 4 -->
+<div class="screen" id="s1">
+<div class="stars"></div>
+<div class="panel">
+<div class="eyebrow">Door 01 · Memory</div>
+<div class="door active">
+<h2>What am I?</h2>
+<p class="sub">I am not a place, yet you find me in moments.<br>
+I cannot be touched, yet I can feel so real.<br>
+Sometimes a single song brings me back.<br><br>
+What am I?</p>
+<input id="a1" placeholder="Your answer...">
+<button onclick="check(1)">Unlock Door 1</button>
+<div class="msg" id="m1"></div>
+</div>
+</div>
+</div>
 
-<section id="door4" class="hidden">
-<div class="small">Door 04 · The Gallery</div>
-<h1>Little Moments.</h1>
-<div class="line"></div>
-<p>Some memories deserve their own little space.</p>
+<div class="screen" id="s2">
+<div class="stars"></div>
+<div class="panel">
+<div class="eyebrow">Door 02 · Moon</div>
+<h2>A little mystery</h2>
+<p class="sub">I follow the night, yet I never walk.<br>
+I change my shape, but I am still the same.<br>
+I shine without a flame.<br><br>
+Who am I?</p>
+<input id="a2" placeholder="Your answer...">
+<button onclick="check(2)">Unlock Door 2</button>
+<div class="msg" id="m2"></div>
+</div>
+</div>
+
+<div class="screen" id="s3">
+<div class="stars"></div>
+<div class="panel">
+<div class="eyebrow">Door 03 · Secret letter</div>
+<h2>A word to enter</h2>
+<p class="sub">Some feelings don't need a thousand words.<br>
+One little word can unlock this door.</p>
+<input id="a3" placeholder="The secret word...">
+<button onclick="check(3)">Open the letter</button>
+<div class="msg" id="m3"></div>
+<div id="letter3" style="display:none">
+<div class="divider"></div>
+<div class="letter">Dear you,
+
+If this little journey has made you smile even once, then it has already done what I wanted.
+
+Some people become beautiful chapters in our lives. Some become the reason ordinary days feel a little extraordinary.
+
+And sometimes, the best things in life are the ones we never planned.
+
+This letter is a small reminder that you are special.
+
+With a little love,
+Someone who made this just for you ❤️</div>
+<button onclick="go(4)">Continue to Door 4 →</button>
+</div>
+</div>
+</div>
+
+<div class="screen" id="s4">
+<div class="stars"></div>
+<div class="panel">
+<div class="eyebrow">Door 04 · Gallery</div>
+<h2>Little moments</h2>
+<p class="sub">Every picture has a story.<br>Maybe these three will tell one too.</p>
 
 <div class="gallery">
-<div class="photo"><span>✦</span>Memory One</div>
-<div class="photo"><span>♥</span>Memory Two</div>
-<div class="photo"><span>✧</span>Memory Three</div>
+<div class="photo" id="p1">Memory One</div>
+<div class="photo" id="p2">Memory Two</div>
+<div class="photo" id="p3">Memory Three</div>
 </div>
 
-<p>These frames will hold your photographs someday.</p>
-<button onclick="show('challenge','challengebg')">START THE CHALLENGE ✦</button>
-</section>
-
-<!-- CHALLENGES -->
-
-<section id="challenge" class="hidden">
-<div class="small">Door 04 · Mini Challenges</div>
-<h1>Three Little Keys.</h1>
-<div class="line"></div>
-<p>Unlock this chapter with three little answers.</p>
+<p class="note">You can replace these three boxes with your own photographs.</p>
+<div class="divider"></div>
+<h2>Three little challenges</h2>
 
 <div class="challenge">
-<p><strong>01.</strong> What is the word that makes a bad day feel better?</p>
-<input id="c1" placeholder="Your answer...">
+<p><b>Challenge 1</b></p>
+<p>What word makes a bad day feel a little better?</p>
+<input id="c1" placeholder="Answer...">
 </div>
 
 <div class="challenge">
-<p><strong>02.</strong> What can bring two people closer without saying a word?</p>
-<input id="c2" placeholder="Your answer...">
+<p><b>Challenge 2</b></p>
+<p>What can bring two people closer without saying a word?</p>
+<input id="c2" placeholder="Answer...">
 </div>
 
 <div class="challenge">
-<p><strong>03.</strong> What is the word for something you wish could last forever?</p>
-<input id="c3" placeholder="Your answer...">
+<p><b>Challenge 3</b></p>
+<p>What is the word for something you wish could last forever?</p>
+<input id="c3" placeholder="Answer...">
 </div>
 
-<button onclick="checkChallenges()">UNLOCK THE NEXT DOOR ✦</button>
-<p class="feedback" id="challengeMsg"></p>
-</section>
+<button onclick="check4()">Complete the challenges</button>
+<div class="msg" id="m4"></div>
+</div>
+</div>
 
-<!-- DOOR 5 PREVIEW -->
+<div class="screen" id="s5">
+<div class="stars"></div>
+<div class="panel">
+<div class="eyebrow">Door 05 · The secret vault</div>
+<h2>One final code</h2>
+<p class="sub">You've made it this far.<br>
+But the next door has a secret lock.<br>
+Four numbers. A little mystery.</p>
+<div class="vault">✦ ✦ ✦</div>
+<input id="a5" inputmode="numeric" maxlength="4" placeholder="Enter the 4-digit code">
+<button onclick="check(5)">Unlock the vault</button>
+<div class="msg" id="m5"></div>
+<p class="note">Hint: The creator of this website has chosen a secret code.</p>
+</div>
+</div>
 
-<section id="door5" class="hidden">
-<div class="small">Four doors opened</div>
-<h1>Door Five.</h1>
-<div class="line"></div>
-<p>The next chapter is a secret lock.<br>
-A code. A hidden message.<br>
-A surprise waiting at the end.</p>
-<button onclick="show('end','challengebg')">CONTINUE ✦</button>
-</section>
+<div class="screen" id="s6">
+<div class="stars"></div>
+<div class="panel">
+<div class="eyebrow">Door 06 · The final chapter</div>
+<h1>You've found<br>the last door.</h1>
+<p class="sub">Some journeys end with a destination.<br>
+Some end with a feeling.</p>
+<button onclick="reveal()">Reveal your surprise ❤️</button>
+<div id="final" style="display:none">
+<div class="divider"></div>
+<div class="finalText">If I could gift you one thing,
+it would be the ability to see yourself through my eyes.
 
-<section id="end" class="hidden">
-<div class="small">The journey continues</div>
-<h1>Two Doors Remain.</h1>
-<div class="line"></div>
-<p>Door Five and Door Six are waiting to be built.<br><br>
-This little world is only beginning.</p>
-</section>
+Then you would understand how rare,
+how wonderful,
+and how truly special you are.
 
+No grand words can make a moment perfect.
+But a little kindness,
+a little laughter,
+and a little love
+can make life beautiful.
+
+This little universe was made
+just to remind you of that.
+
+❤️</div>
+<div class="divider"></div>
+<h2>End of the journey.</h2>
+<p class="sub">Or maybe just the beginning of another beautiful story.</p>
+</div>
 </div>
 </div>
 
 <script>
-function show(id,theme){
-document.querySelectorAll('.content section').forEach(s=>s.classList.add('hidden'));
-document.getElementById(id).classList.remove('hidden');
-document.body.className=theme;
-window.scrollTo(0,0);
+function go(n){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+  window.scrollTo(0,0);
 }
 
-function check1(){
-let a=document.getElementById('answer1').value.trim().toLowerCase();
-if(['memory','memories','a memory'].includes(a)){
-show('success1','opening');
-}else{
-document.getElementById('msg1').innerText='Not quite... try again ✦';
-}
+function norm(v){
+  return v.toLowerCase().trim().replace(/[.,!?]/g,'');
 }
 
-function check2(){
-let a=document.getElementById('answer2').value.trim().toLowerCase();
-if(['moon','the moon'].includes(a)){
-show('success2','moon');
-}else{
-document.getElementById('msg2').innerText='Look carefully at the clue... ✦';
-}
+function setMsg(n,t){
+  document.getElementById('m'+n).textContent=t;
 }
 
-function check3(){
-let a=document.getElementById('answer3').value.trim().toLowerCase();
-if(['love','affection'].includes(a)){
-show('letter','letterbg');
-}else{
-document.getElementById('msg3').innerText='A little hint: it begins with L ♥';
-}
+function check(n){
+  let v=norm(document.getElementById('a'+n).value);
+  let ok=false;
+
+  if(n===1){
+    ok=['memory','memories','a memory'].includes(v);
+    if(ok)go(2);
+  }
+  if(n===2){
+    ok=['moon','the moon'].includes(v);
+    if(ok)go(3);
+  }
+  if(n===3){
+    ok=['love','affection'].includes(v);
+    if(ok){
+      document.getElementById('letter3').style.display='block';
+      setMsg(3,'The letter is unlocked ❤️');
+    }
+  }
+  if(n===5){
+    ok=v==='2468';
+    if(ok)go(6);
+  }
+
+  if(!ok){
+    setMsg(n,'Not quite! Try again ✨');
+  }
 }
 
-function checkChallenges(){
-let a=document.getElementById('c1').value.trim().toLowerCase();
-let b=document.getElementById('c2').value.trim().toLowerCase();
-let c=document.getElementById('c3').value.trim().toLowerCase();
+function check4(){
+  let x=norm(document.getElementById('c1').value);
+  let y=norm(document.getElementById('c2').value);
+  let z=norm(document.getElementById('c3').value);
 
-if(
-['smile','a smile','happiness'].includes(a) &&
-['silence','a look','eye contact','eyes','a smile'].includes(b) &&
-['forever','eternity','always'].includes(c)
-){
-show('door5','challengebg');
-}else{
-document.getElementById('challengeMsg').innerText='One or more keys are not correct. Try again ✦';
+  let one=['smile','a smile','happiness'].includes(x);
+  let two=['silence','a look','eye contact','eyes','a smile'].includes(y);
+  let three=['forever','eternity','always'].includes(z);
+
+  if(one&&two&&three){
+    setMsg(4,'All three challenges completed! ❤️');
+    setTimeout(()=>go(5),1000);
+  }else{
+    let msg=[];
+    if(!one)msg.push('Challenge 1');
+    if(!two)msg.push('Challenge 2');
+    if(!three)msg.push('Challenge 3');
+    setMsg(4,'Try again: '+msg.join(', '));
+  }
 }
+
+function reveal(){
+  document.getElementById('final').style.display='block';
 }
 </script>
-
 </body>
 </html>
