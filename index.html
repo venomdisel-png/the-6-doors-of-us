@@ -4,222 +4,242 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The 6 Doors of Us</title>
+<title>The 6 Doors of Us ❤️</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap');
-
-* {
-  box-sizing: border-box;
+*{
+  box-sizing:border-box;
 }
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  color: #fff;
-  background: #080612;
-  font-family: 'DM Sans', sans-serif;
-  overflow-x: hidden;
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:Georgia,'Times New Roman',serif;
+  color:white;
+  overflow-x:hidden;
+  background:#160e27;
+  transition:background 1.5s ease;
 }
 
-/* MOVING PINK PURPLE BLUE NEBULA */
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: -50%;
-  z-index: 0;
-  pointer-events: none;
-
+body::before{
+  content:"";
+  position:fixed;
+  inset:-50%;
+  z-index:-2;
   background:
-    radial-gradient(ellipse at 20% 30%, rgba(255,70,180,.32), transparent 45%),
-    radial-gradient(ellipse at 80% 20%, rgba(130,70,255,.30), transparent 45%),
-    radial-gradient(ellipse at 60% 75%, rgba(255,30,140,.25), transparent 40%),
-    radial-gradient(ellipse at 30% 80%, rgba(60,120,255,.22), transparent 45%);
-
-  filter: blur(55px);
-  animation: galaxyDrift 18s ease-in-out infinite alternate;
+    radial-gradient(circle at 30% 40%,#ff72b6 0%,transparent 30%),
+    radial-gradient(circle at 70% 30%,#8c5cff 0%,transparent 35%),
+    radial-gradient(circle at 50% 80%,#4e9dff 0%,transparent 30%);
+  filter:blur(55px);
+  animation:galaxy 18s infinite alternate;
 }
 
-@keyframes galaxyDrift {
-  0% { transform: translate(-5%,-3%) scale(1); }
-  50% { transform: translate(4%,5%) scale(1.12); }
-  100% { transform: translate(-3%,2%) scale(1.06); }
+@keyframes galaxy{
+  0%{transform:translate(-5%,0) rotate(0deg);}
+  100%{transform:translate(5%,5%) rotate(15deg);}
 }
 
-/* STARS */
+body.theme1{
+  background:#351427;
+}
+body.theme2{
+  background:#071c38;
+}
+body.theme3{
+  background:#24123f;
+}
+body.theme4{
+  background:#082e27;
+}
+body.theme5{
+  background:#402410;
+}
+body.theme6{
+  background:#3b101c;
+}
+body.themeFinal{
+  background:#270b27;
+}
+body.themeEnd{
+  background:#100d24;
+}
 
-.stars {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
+body.theme1::before{
+  background:radial-gradient(circle at 50% 50%,#ff8dbb, #541c45, transparent 70%);
+}
+body.theme2::before{
+  background:radial-gradient(circle at 50% 50%,#4b83df, #10295d, transparent 70%);
+}
+body.theme3::before{
+  background:radial-gradient(circle at 50% 50%,#c29bff, #492477, transparent 70%);
+}
+body.theme4::before{
+  background:radial-gradient(circle at 50% 50%,#65e0ad, #154a37, transparent 70%);
+}
+body.theme5::before{
+  background:radial-gradient(circle at 50% 50%,#ffc66e, #74391f, transparent 70%);
+}
+body.theme6::before{
+  background:radial-gradient(circle at 50% 50%,#ff718f, #711a38, transparent 70%);
+}
+body.themeFinal::before{
+  background:radial-gradient(circle at 50% 50%,#ff9acb, #752b8e, transparent 70%);
+}
+body.themeEnd::before{
+  background:radial-gradient(circle at 50% 50%,#a9a1ff, #241e55, transparent 70%);
+}
 
+.stars{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
   background-image:
-    radial-gradient(2px 2px at 20% 30%, white, transparent),
-    radial-gradient(2px 2px at 70% 60%, white, transparent),
-    radial-gradient(1px 1px at 50% 80%, white, transparent),
-    radial-gradient(2px 2px at 90% 20%, white, transparent),
-    radial-gradient(1px 1px at 30% 70%, white, transparent),
-    radial-gradient(2px 2px at 60% 15%, white, transparent);
-
-  background-size: 350px 350px;
-  animation: twinkle 5s ease-in-out infinite alternate;
+    radial-gradient(white 1px,transparent 1px),
+    radial-gradient(#ffffff88 1px,transparent 1px);
+  background-size:70px 70px,110px 110px;
+  background-position:0 0,35px 40px;
+  animation:twinkle 5s infinite alternate;
 }
 
-@keyframes twinkle {
-  from { opacity: .35; }
-  to { opacity: 1; }
+@keyframes twinkle{
+  from{opacity:.3;}
+  to{opacity:1;}
 }
 
-/* LAYOUT */
-
-.container {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  min-height: 100vh;
-  padding: 35px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.page{
+  display:none;
+  min-height:100vh;
+  padding:25px 18px;
+  align-items:center;
+  justify-content:center;
 }
 
-.page {
-  display: none;
-  width: 100%;
-  max-width: 750px;
-  margin: auto;
-  text-align: center;
-  animation: fadeIn 1s ease;
+.page.active{
+  display:flex;
 }
 
-.page.active {
-  display: block;
+.card{
+  width:100%;
+  max-width:650px;
+  padding:35px 24px;
+  text-align:center;
+  background:rgba(255,255,255,.09);
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:28px;
+  backdrop-filter:blur(15px);
+  box-shadow:0 0 35px rgba(255,255,255,.08);
+  animation:appear 1s ease;
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(15px); }
-  to { opacity: 1; transform: translateY(0); }
+@keyframes appear{
+  from{opacity:0;transform:translateY(20px);}
+  to{opacity:1;transform:translateY(0);}
 }
 
-.small {
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  font-size: 11px;
-  color: #e7b6ff;
+h1{
+  font-size:clamp(30px,7vw,48px);
+  margin-bottom:18px;
 }
 
-h1, h2 {
-  font-family: 'Cormorant Garamond', serif;
-  font-weight: 500;
+h2{
+  font-size:clamp(25px,5vw,35px);
 }
 
-h1 {
-  font-size: clamp(45px, 9vw, 85px);
-  line-height: 1.05;
-  margin: 20px 0;
+p{
+  line-height:1.8;
+  font-size:17px;
 }
 
-h2 {
-  font-size: clamp(34px, 7vw, 55px);
-  margin: 15px 0;
+.small{
+  font-size:14px;
+  opacity:.85;
 }
 
-p {
-  color: #e0d8e9;
-  line-height: 1.9;
-  font-size: 16px;
+button{
+  border:none;
+  padding:14px 24px;
+  margin:12px 5px;
+  border-radius:30px;
+  color:#30162c;
+  background:#ffd4e8;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:.3s;
 }
 
-.line {
-  color: #f4d8ff;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 23px;
+button:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 20px rgba(255,255,255,.5);
 }
 
-button {
-  border: 1px solid rgba(255,255,255,.35);
-  background: rgba(255,255,255,.08);
-  color: white;
-  padding: 14px 27px;
-  margin: 12px 6px;
-  border-radius: 30px;
-  font-size: 14px;
-  cursor: pointer;
-  transition: .3s;
+input{
+  display:block;
+  width:100%;
+  max-width:350px;
+  padding:14px;
+  margin:20px auto;
+  border:1px solid rgba(255,255,255,.5);
+  border-radius:25px;
+  text-align:center;
+  outline:none;
+  background:rgba(255,255,255,.15);
+  color:white;
+  font-size:17px;
 }
 
-button:hover {
-  background: rgba(255,255,255,.2);
-  transform: translateY(-2px);
+input::placeholder{
+  color:#ffffffb0;
 }
 
-.photo {
-  width: 100%;
-  max-width: 420px;
-  max-height: 500px;
-  object-fit: contain;
-  border-radius: 18px;
-  margin: 18px auto;
-  box-shadow: 0 0 35px rgba(255,100,200,.15);
+.message{
+  color:#ffd6e9;
+  font-weight:bold;
+  min-height:25px;
 }
 
-.gallery {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 15px;
-  margin: 25px 0;
+.photos{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  justify-content:center;
+  margin:25px 0;
 }
 
-.gallery img {
-  width: 100%;
-  max-width: 220px;
-  height: 270px;
-  object-fit: cover;
-  border-radius: 15px;
-  border: 1px solid rgba(255,255,255,.15);
+.photos img{
+  width:min(100%,230px);
+  height:280px;
+  object-fit:cover;
+  border-radius:18px;
+  border:2px solid rgba(255,255,255,.3);
+  box-shadow:0 0 18px rgba(255,255,255,.15);
 }
 
-.card {
-  border: 1px solid rgba(255,255,255,.15);
-  background: rgba(255,255,255,.045);
-  padding: 25px;
-  border-radius: 20px;
-  margin: 20px 0;
-  backdrop-filter: blur(5px);
+.heart{
+  position:fixed;
+  bottom:-50px;
+  pointer-events:none;
+  z-index:0;
+  animation:floatup 10s linear forwards;
 }
 
-.heart {
-  font-size: 45px;
-  animation: heartbeat 2s infinite;
+@keyframes floatup{
+  0%{transform:translateY(0) rotate(0deg);opacity:0;}
+  10%{opacity:.7;}
+  90%{opacity:.7;}
+  100%{transform:translateY(-110vh) rotate(30deg);opacity:0;}
 }
 
-@keyframes heartbeat {
-  0%,100% { transform: scale(1); }
-  50% { transform: scale(1.12); }
-}
-
-.footer {
-  margin-top: 35px;
-  font-size: 12px;
-  color: #bbaacb;
-}
-
-@media(max-width:600px) {
-  .gallery img {
-    max-width: 85%;
-    height: auto;
-  }
-  button {
-    max-width: 100%;
-  }
+.footer{
+  margin-top:25px;
+  font-size:13px;
+  opacity:.7;
 }
 </style>
 </head>
 
-<body>
+<body class="theme1">
 
 <div class="stars"></div>
 
@@ -227,237 +247,344 @@ button:hover {
   <source src="smusic.mp3" type="audio/mpeg">
 </audio>
 
-<div class="container">
+<!-- HOME -->
 
-<!-- OPENING -->
+<section class="page active" id="home">
+<div class="card">
+<h1>✨ The 6 Doors of Us ✨</h1>
+<p>A little universe made just for you.</p>
+<p>Six doors. Six secrets. One beautiful story.</p>
 
-<section class="page active" id="page0">
-  <div class="heart">♡</div>
-  <p class="small">A little universe made for you</p>
+<button onclick="start()">Begin the Journey ♡</button>
+<button onclick="toggleMusic()">♫ Play Music</button>
 
-  <h1>The 6 Doors<br>of Us</h1>
-
-  <p>Six doors. Six little secrets.<br>
-  And one journey that belongs to you.</p>
-
-  <button onclick="startJourney()">Begin the journey →</button>
-  <button onclick="toggleMusic()">🎵 Play Music</button>
+<div class="footer">A little surprise made with love.</div>
+</div>
 </section>
 
-<!-- DOOR ONE -->
+<!-- DOOR 1 -->
 
-<section class="page" id="page1">
-  <p class="small">Door 01</p>
-  <h2>The Beginning</h2>
+<section class="page" id="door1">
+<div class="card">
+<h1>🌸 Door One</h1>
+<h2>Our First Little Secret</h2>
 
-  <div class="card">
-    <p class="line">Every beautiful story begins somewhere.</p>
-    <p>
-      Maybe ours didn't begin with a perfect moment.
-      Maybe it began with little conversations,
-      small smiles and things we never planned.
-    </p>
-    <p>But somehow, it became something worth remembering.</p>
-  </div>
+<p>
+Some memories never leave us.<br>
+They quietly stay in our hearts.<br><br>
+What is the word for a memory we keep forever?
+</p>
 
-  <p class="line">Your first secret word is: MEMORY</p>
+<p class="small">Hint: A memory of the past.</p>
 
-  <button onclick="nextPage(2)">Open the next door →</button>
+<input id="pass1" placeholder="Enter the password">
+
+<button onclick="unlock(1)">Unlock Door 1 ♡</button>
+
+<p class="message" id="msg1"></p>
+</div>
 </section>
 
-<!-- DOOR TWO -->
+<!-- DOOR 2 -->
 
-<section class="page" id="page2">
-  <p class="small">Door 02</p>
-  <h2>A Little Mystery</h2>
+<section class="page" id="door2">
+<div class="card">
+<h1>🌙 Door Two</h1>
+<h2>The Moon's Secret</h2>
 
-  <div class="card">
-    <p>
-      I appear at night but I am not a lamp.
-      I change my shape but I am always the same.
-      I have inspired countless love stories.
-    </p>
+<p>
+I shine in the night but make no light.<br>
+I follow the stars and change my shape.<br>
+What am I?
+</p>
 
-    <p class="line">Who am I?</p>
+<p class="small">Hint: Earth's natural satellite.</p>
 
-    <p>Hint: Look up at the sky.</p>
-  </div>
+<input id="pass2" placeholder="Enter the password">
 
-  <button onclick="showAnswer()">Reveal the answer</button>
+<button onclick="unlock(2)">Unlock Door 2 ♡</button>
 
-  <p id="answer2" style="display:none;">
-    🌙 The Moon — your secret word is MOON.
-  </p>
-
-  <button onclick="nextPage(3)">Continue →</button>
+<p class="message" id="msg2"></p>
+</div>
 </section>
 
-<!-- DOOR THREE -->
+<!-- DOOR 3 -->
 
-<section class="page" id="page3">
-  <p class="small">Door 03</p>
-  <h2>Another Secret</h2>
+<section class="page" id="door3">
+<div class="card">
+<h1>💜 Door Three</h1>
+<h2>A Word Without an End</h2>
 
-  <div class="card">
-    <p class="line">Some things don't need a reason.</p>
+<p>
+Four letters, yet a feeling so big.<br>
+It makes ordinary days beautiful<br>
+and simple moments unforgettable.
+</p>
 
-    <p>
-      Sometimes happiness is just a simple moment,
-      a familiar voice, a smile or someone
-      who makes an ordinary day feel different.
-    </p>
+<p class="small">Hint: The most beautiful feeling.</p>
 
-    <p>Some feelings are better felt than explained.</p>
-  </div>
+<input id="pass3" placeholder="Enter the password">
 
-  <button onclick="nextPage(4)">Continue the journey →</button>
+<button onclick="unlock(3)">Unlock Door 3 ♡</button>
+
+<p class="message" id="msg3"></p>
+</div>
 </section>
 
-<!-- DOOR FOUR -->
+<!-- DOOR 4 -->
 
-<section class="page" id="page4">
-  <p class="small">Door 04</p>
-  <h2>Little Memories</h2>
+<section class="page" id="door4">
+<div class="card">
+<h1>🍀 Door Four</h1>
+<h2>The Mystery of Time</h2>
 
-  <div class="card">
-    <p class="line">Three doors opened.</p>
+<p>
+It has hands but cannot clap.<br>
+It tells you something<br>
+but never speaks.<br>
+What is it?
+</p>
 
-    <p>
-      The next chapter will hold photographs,
-      little challenges and memories.
-    </p>
+<p class="small">Hint: It helps you know the time.</p>
 
-    <p>Because some moments deserve their own little place.</p>
-  </div>
+<input id="pass4" placeholder="Enter the password">
 
-  <button onclick="nextPage(5)">See our memories →</button>
+<button onclick="unlock(4)">Unlock Door 4 ♡</button>
+
+<p class="message" id="msg4"></p>
+</div>
 </section>
 
-<!-- DOOR FIVE -->
+<!-- DOOR 5 -->
 
-<section class="page" id="page5">
-  <p class="small">Door 05</p>
-  <h2>Our Little World</h2>
+<section class="page" id="door5">
+<div class="card">
+<h1>🌅 Door Five</h1>
+<h2>Our Little Gallery</h2>
 
-  <div class="gallery">
-    <img src="IMG-20261121-WA0001.jpg" alt="Memory one">
-    <img src="IMG-20261121-WA0002.jpg" alt="Memory two">
-    <img src="IMG-20261121-WA0008.jpg" alt="Memory three">
-  </div>
+<p>
+Some moments deserve to be kept forever.<br>
+Here are a few pieces of our little story.
+</p>
 
-  <div class="card">
-    <p class="line">Pictures may capture moments.</p>
-
-    <p>
-      But the feelings behind them,
-      the laughter, the little details
-      and the memories we carry
-      are what make them special.
-    </p>
-
-    <p>This little world is only beginning.</p>
-  </div>
-
-  <button onclick="nextPage(6)">One last door →</button>
-</section>
-
-<!-- DOOR SIX -->
-
-<section class="page" id="page6">
-  <p class="small">Door 06 · The final chapter</p>
-  <h2>You've found the last door.</h2>
-
-  <div class="card">
-    <p class="line">
-      Six doors.<br>
-      One little journey.
-    </p>
-
-    <p>
-      And if there is one thing I would like
-      you to take from this little world,
-      it is that some people make life
-      a little softer, brighter and more beautiful.
-    </p>
-  </div>
-
-  <button onclick="revealSurprise()">Reveal your surprise ❤️</button>
-
-  <div id="surprise" style="display:none;">
-    <div class="heart">💗</div>
-
-    <div class="card">
-      <h2>To You</h2>
-
-      <p class="line">
-        If I could save little moments
-        and turn them into stars,
-        I would make a whole universe
-        just to remind you how special you are.
-      </p>
-
-      <p>
-        Thank you for being part of this little story.
-        Thank you for the moments, the smiles,
-        the memories and the things
-        that words can never fully explain.
-      </p>
-
-      <p class="line">
-        End of the journey.<br>
-        Or maybe just the beginning
-        of another beautiful story.
-      </p>
-
-      <div class="heart">♡</div>
-    </div>
-  </div>
-</section>
-
+<div class="photos">
+<img src="IMG-20261121-WA0001.jpg" alt="Memory one">
+<img src="IMG-20261121-WA0002.jpg" alt="Memory two">
+<img src="IMG-20261121-WA0008.jpg" alt="Memory three">
 </div>
 
-<script>
-let currentPage = 0;
+<p>
+What captures a moment<br>
+and keeps it forever?
+</p>
 
-function showPage(number) {
-  document.querySelectorAll('.page').forEach(page => {
-    page.classList.remove('active');
+<p class="small">Hint: A picture.</p>
+
+<input id="pass5" placeholder="Enter the password">
+
+<button onclick="unlock(5)">Unlock Door 5 ♡</button>
+
+<p class="message" id="msg5"></p>
+</div>
+</section>
+
+<!-- DOOR 6 -->
+
+<section class="page" id="door6">
+<div class="card">
+<h1>❤️ Door Six</h1>
+<h2>The Last Little Secret</h2>
+
+<p>
+Three letters.<br>
+A feeling of happiness.<br>
+Something I wish for you every day.
+</p>
+
+<p class="small">Hint: A feeling of happiness.</p>
+
+<input id="pass6" placeholder="Enter the password">
+
+<button onclick="unlock(6)">Unlock the Last Door ♡</button>
+
+<p class="message" id="msg6"></p>
+</div>
+</section>
+
+<!-- FINAL SURPRISE -->
+
+<section class="page" id="final">
+<div class="card">
+<h1>💖 You Found Them All 💖</h1>
+
+<h2>The Final Surprise</h2>
+
+<p>
+If I could give you one thing in this world,<br>
+I would give you the ability to see yourself<br>
+through my eyes.<br><br>
+
+Then you would understand<br>
+how special you truly are.<br><br>
+
+Thank you for being a part of this little story.<br>
+Every smile, every memory<br>
+and every little moment means something.<br><br>
+
+This was a little journey made with love.<br>
+And I hope it made you smile.
+</p>
+
+<p>✨ End of the journey. Or maybe just the beginning of another beautiful story. ✨</p>
+
+<button onclick="endJourney()">End the Journey ✨</button>
+</div>
+</section>
+
+<!-- ENDING -->
+
+<section class="page" id="ending">
+<div class="card">
+<h1>🌌 Journey Completed 🌌</h1>
+
+<h2>Every Door Has an End</h2>
+
+<p>
+But some stories never do.<br><br>
+The stars will keep our little secrets.<br>
+The memories will keep their magic.<br><br>
+Goodnight, and keep smiling. ♡
+</p>
+
+<p>✨ The End ✨</p>
+</div>
+</section>
+
+<script>
+
+const passwords = {
+  1:"MEMORY",
+  2:"MOON",
+  3:"LOVE",
+  4:"CLOCK",
+  5:"PHOTO",
+  6:"JOY"
+};
+
+const themes = {
+  home:"theme1",
+  door1:"theme1",
+  door2:"theme2",
+  door3:"theme3",
+  door4:"theme4",
+  door5:"theme5",
+  door6:"theme6",
+  final:"themeFinal",
+  ending:"themeEnd"
+};
+
+function showPage(id){
+  document.querySelectorAll(".page").forEach(page=>{
+    page.classList.remove("active");
   });
 
-  document.getElementById('page' + number).classList.add('active');
-  currentPage = number;
+  document.getElementById(id).classList.add("active");
 
-  window.scrollTo({top:0, behavior:'smooth'});
+  document.body.className = themes[id] || "theme1";
+
+  window.scrollTo(0,0);
 }
 
-function startJourney() {
-  showPage(1);
-  const music = document.getElementById('music');
-  music.play().catch(() => {});
+function start(){
+  showPage("door1");
+
+  const music=document.getElementById("music");
+
+  music.play().catch(()=>{
+    // Browser may require manual playback.
+  });
 }
 
-function nextPage(number) {
-  showPage(number);
-}
+function toggleMusic(){
+  const music=document.getElementById("music");
 
-function toggleMusic() {
-  const music = document.getElementById('music');
-
-  if (music.paused) {
-    music.play();
-  } else {
+  if(music.paused){
+    music.play().catch(()=>{});
+  }else{
     music.pause();
   }
 }
 
-function showAnswer() {
-  document.getElementById('answer2').style.display = 'block';
+function unlock(number){
+
+  const input=document.getElementById("pass"+number);
+  const message=document.getElementById("msg"+number);
+
+  const entered=input.value.trim().toUpperCase();
+
+  if(entered===passwords[number]){
+
+    message.textContent="Correct! ✨ Opening the next door...";
+
+    setTimeout(()=>{
+
+      if(number===6){
+        showPage("final");
+      }else{
+        showPage("door"+(number+1));
+      }
+
+    },800);
+
+  }else{
+
+    message.textContent="Not quite! Try again, you can do it ♡";
+    input.value="";
+  }
 }
 
-function revealSurprise() {
-  document.getElementById('surprise').style.display = 'block';
+function endJourney(){
+  document.getElementById("music").pause();
+  showPage("ending");
 }
+
+document.querySelectorAll("input").forEach(input=>{
+  input.addEventListener("keydown",function(e){
+    if(e.key==="Enter"){
+      const id=this.id;
+      const number=parseInt(id.replace("pass",""));
+      unlock(number);
+    }
+  });
+});
+
+// Floating cute elements
+
+const floatingItems=[
+  "💗","💕","✨","🎁","🧸","🍫","🍓","💝","🌸"
+];
+
+function createFloating(){
+  const item=document.createElement("div");
+
+  item.className="heart";
+  item.textContent=floatingItems[
+    Math.floor(Math.random()*floatingItems.length)
+  ];
+
+  item.style.left=Math.random()*100+"vw";
+  item.style.fontSize=(18+Math.random()*24)+"px";
+  item.style.animationDuration=(7+Math.random()*6)+"s";
+
+  document.body.appendChild(item);
+
+  setTimeout(()=>{
+    item.remove();
+  },13000);
+}
+
+setInterval(createFloating,900);
+
 </script>
-
 </body>
 </html>
