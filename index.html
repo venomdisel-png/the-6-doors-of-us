@@ -614,6 +614,27 @@ function toggleMusic(){
   }
 }
 
+function magicalTransition(nextPage){
+
+  const overlay=document.getElementById("doorTransition");
+
+  overlay.classList.remove("open");
+  overlay.classList.add("show");
+
+  setTimeout(()=>{
+    overlay.classList.add("open");
+  },100);
+
+  setTimeout(()=>{
+
+    showPage(nextPage);
+
+    overlay.classList.remove("open");
+    overlay.classList.remove("show");
+
+  },1500);
+}
+
 function unlock(number){
 
   const input=document.getElementById("pass"+number);
